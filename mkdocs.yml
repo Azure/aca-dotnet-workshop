@@ -97,7 +97,7 @@ markdown_extensions:
   - attr_list
   - md_in_html
 
-copyright: Copyright &copy; 2023 Microsoft
+copyright: Copyright &copy; 2026 Microsoft
 
 plugins:
   - git-revision-date

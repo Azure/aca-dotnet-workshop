@@ -92,6 +92,26 @@ To incorporate the SDK, use the NuGet reference below in the `csproj` file of th
         --8<-- "docs/aca/08-aca-monitoring/Frontend.Ui-dotnet9.csproj"
         ```
 
+=== ".NET 10"
+
+    === "TasksTracker.TasksManager.Backend.Api.csproj"
+
+        ```xml hl_lines="11"
+        --8<-- "docs/aca/08-aca-monitoring/Backend.Api-dotnet10.csproj"
+        ```
+
+    === "TasksTracker.Processor.Backend.Svc.csproj"
+
+        ```xml hl_lines="11"
+        --8<-- "docs/aca/08-aca-monitoring/Backend.Svc-dotnet10.csproj"
+        ```
+
+    === "TasksTracker.WebPortal.Frontend.Ui.csproj"
+
+        ```xml hl_lines="11"
+        --8<-- "docs/aca/08-aca-monitoring/Frontend.Ui-dotnet10.csproj"
+        ```
+
 #### 2.2 Set RoleName Property in All the Services
 
 For each of the three projects, we will add a new file to each project's root directory.
@@ -154,7 +174,7 @@ Next, we need to register this `AppInsightsTelemetryInitializer` class in **Prog
             --8<-- "docs/aca/08-aca-monitoring/Program-Frontend.UI-dotnet8.cs"
             ```
 
-=== ".NET 9"
+=== ".NET 9 and 10"
 
     === "Backend.Api"
 

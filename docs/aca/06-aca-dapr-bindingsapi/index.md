@@ -249,7 +249,7 @@ Now we are ready to give it an end-to-end test on our dev machines. To do so, fi
 
 Once the variables are restored on each terminal, execute the following commands:
 
-=== ".NET 8 or above"
+=== ".NET 8, 9, or 10"
 
     --8<-- "snippets/dapr-run-frontend-webapp.md:basic"
     --8<-- "snippets/dapr-run-backend-api.md:dapr-components"

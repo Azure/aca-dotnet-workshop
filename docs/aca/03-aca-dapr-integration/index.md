@@ -80,7 +80,7 @@ You are now ready to run the applications locally using the Dapr sidecar in a se
 
 #### 2.2 Test `{{ apps.backend }}` Locally
 
-=== ".NET 8 or above"
+=== ".NET 8, 9, or 10"
 
     --8<-- "snippets/dapr-run-backend-api.md:basic"
 
@@ -155,6 +155,14 @@ You are now ready to run the applications locally using the Dapr sidecar in a se
             --8<-- "docs/aca/03-aca-dapr-integration/Frontend.Ui-dotnet9.csproj"
             ```
 
+    === ".NET 10"
+
+        === "TasksTracker.WebPortal.Frontend.Ui.csproj"
+
+            ```xml hl_lines="9-11"
+            --8<-- "docs/aca/03-aca-dapr-integration/Frontend.Ui-dotnet10.csproj"
+            ```
+
     - Next, open the file `Programs.cs` of the Frontend Web App and register the DaprClient as the highlighted below.
 
     === ".NET 8"
@@ -165,7 +173,7 @@ You are now ready to run the applications locally using the Dapr sidecar in a se
             --8<-- "docs/aca/03-aca-dapr-integration/Program-dotnet8.cs"
             ```
 
-    === ".NET 9"
+    === ".NET 9 and 10"
 
         === "Program.cs"
 
@@ -232,7 +240,7 @@ We are ready now to verify the changes on the Frontend Web App and test locally.
 
 - In each of the two terminals previously opened, run the frontend UI and backend API respectively.
 
-    === ".NET 8 or above"
+    === ".NET 8, 9, or 10"
 
         --8<-- "snippets/dapr-run-frontend-webapp.md:basic"
 

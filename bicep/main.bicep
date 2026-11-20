@@ -111,13 +111,13 @@ param frontendWebAppServiceImage string
 
 // App Ports
 @description('The target and dapr port for the frontend web app service.')
-param frontendWebAppPortNumber int = 80
+param frontendWebAppPortNumber int = 8080
 
 @description('The target and dapr port for the backend api service.')
-param backendApiPortNumber int = 80
+param backendApiPortNumber int = 8080
 
 @description('The dapr port for the backend processor service.')
-param backendProcessorPortNumber int = 80
+param backendProcessorPortNumber int = 8080
 
 // ------------------
 // RESOURCES

@@ -29,9 +29,9 @@ In this module, we will look into the benefits of optimized containers such as:
 - Potentially less *Common Vulnerabilities and Exposures (CVEs)*.
 - No bloat and unnecessary components such as shells, package managers, etc.
 
-While available prior to .NET 8, the general availability introduction of .NET 8 in November 2023 came with an expanded focus on container optimization. You can apply similar steps for .NET versions newer than 8, but we omit them here for brevity.
+The examples below use .NET 8 image tags. Replace both SDK and ASP.NET image tags with the version matching your project.
 
-**For .NET 9, replace `8.0-jammy` with `9.0-noble`. This also applies to Chiseled images (ie `9.0-noble-chiseled`).**
+**For .NET 9 or 10, replace `8.0` with `9.0` or `10.0`, and `8.0-jammy` with `9.0-noble` or `10.0-noble`. This also applies to chiseled images (for example, `10.0-noble-chiseled`).**
 
 Start Docker Desktop before running the commands below. On Windows, you can instead use WSLC as configured in the [prerequisites](../00-workshop-intro/4-prerequisites.md): replace `docker` with `wslc` in the PowerShell build and image-list commands in this module. The Dockerfiles and build contexts are the same; images in the two runtimes are stored separately.
 
