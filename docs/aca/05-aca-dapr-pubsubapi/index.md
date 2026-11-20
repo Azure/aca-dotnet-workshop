@@ -51,7 +51,7 @@ However, we want to have more control and provide our own component file, so let
 
 To try out the Pub/Sub API, run the Backend API from VS Code by running the below command or using the Run and Debug tasks we have created in the [appendix](../30-appendix/01-run-debug-dapr-app-vscode.md).
 
-=== ".NET 8 or above"
+=== ".NET 8, 9, or 10"
 
     --8<-- "snippets/dapr-run-backend-api.md:dapr-components"
 
@@ -145,6 +145,14 @@ Now we will install Dapr SDK to be able to subscribe to the service broker topic
         --8<-- "docs/aca/05-aca-dapr-pubsubapi/Backend.Svc-dotnet9.csproj"
         ```
 
+=== ".NET 10"
+
+    === "TasksTracker.Processor.Backend.Svc.csproj"
+
+        ```xml hl_lines="10"
+        --8<-- "docs/aca/05-aca-dapr-pubsubapi/Backend.Svc-dotnet10.csproj"
+        ```
+
 #### 2.4 Create an API Endpoint for the Consumer to Subscribe to the Topic
 
 Now we will add an endpoint that will be responsible to subscribe to the topic in the message broker we are interested in. This endpoint will start receiving the message published from the Backend API producer. Add a new controller under **Controllers** folder.
@@ -203,7 +211,7 @@ Update below file in **TasksTracker.Processor.Backend.Svc** project.
         --8<-- "docs/aca/05-aca-dapr-pubsubapi/Program-dotnet8.cs"
         ```
 
-=== ".NET 9"
+=== ".NET 9 and 10"
 
     === "Program.cs"
 
@@ -257,7 +265,7 @@ We then update the variables using the below commands in the two open separate c
 
 Now let's run the projects directly with the `dapr` command.
 
-=== ".NET 8 or above"
+=== ".NET 8, 9, or 10"
 
     --8<-- "snippets/dapr-run-backend-api.md:dapr-components"
     --8<-- "snippets/dapr-run-backend-service.md:dapr-components"
@@ -298,6 +306,7 @@ If you have followed the steps in the [appendix](../30-appendix/01-run-debug-dap
 ??? example "Click to expand the files to update"
 
     You can use the below files to update the existing ones.
+    Replace `net6.0` in each `program` path with the project's target framework (`net8.0`, `net9.0`, or `net10.0`).
 
     === "tasks.json"
 
@@ -442,7 +451,7 @@ With all those bits in place, we are ready to run the publisher service `Backend
 !!! note
     Ensure you are on the right root folder of each respective project.
 
-=== ".NET 8 or above"
+=== ".NET 8, 9, or 10"
 
     --8<-- "snippets/dapr-run-backend-api.md:dapr-components"
     --8<-- "snippets/dapr-run-backend-service.md:dapr-components"

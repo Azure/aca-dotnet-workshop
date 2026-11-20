@@ -33,7 +33,7 @@ Dapr's state management API allows you to save, read, and query key/value pairs 
 
 To try out the State Management APIs, run the Backend API from VS Code by running the following command.
 
-=== ".NET 8 or above"
+=== ".NET 8, 9, or 10"
 
     --8<-- "snippets/dapr-run-backend-api.md:basic"
 
@@ -143,6 +143,14 @@ Similar to what we have done in the Frontend Web App, we need to use Dapr Client
         --8<-- "docs/aca/04-aca-dapr-stateapi/Backend.Api-dotnet9.csproj"
         ```
 
+=== ".NET 10"
+
+    === "TasksTracker.TasksManager.Backend.Api.csproj"
+
+        ```xml hl_lines="10"
+        --8<-- "docs/aca/04-aca-dapr-stateapi/Backend.Api-dotnet10.csproj"
+        ```
+
 #### 2.2 Create a New Concrete Implementation to Manage Tasks Persistence
 
 As you recall from the previous module, we were storing the tasks in memory. Now we need to store them in Redis and, later on, Azure Cosmos DB. The key thing to keep in mind here is that switching from Redis to Azure Cosmos DB won't require changing the code below which is a huge advantage of using Dapr.
@@ -178,7 +186,7 @@ Now we need to register the new service named `TasksStoreManager` and `DaprClien
         --8<-- "docs/aca/04-aca-dapr-stateapi/Program-dotnet8.cs"
         ```
 
-=== ".NET 9"
+=== ".NET 9 and 10"
 
     === "Program.cs"
 
@@ -391,7 +399,7 @@ This will instruct dapr to load the local projects components located at **./com
 
 If you have been using the dapr cli commands instead of the aforementioned debugging then you will need to execute the backend api with the resources-path property as follows.
 
-=== ".NET 8 or above"
+=== ".NET 8, 9, or 10"
 
     --8<-- "snippets/dapr-run-backend-api.md:dapr-components"
 
@@ -400,7 +408,7 @@ If you have been using the dapr cli commands instead of the aforementioned debug
 
 Run the local frontend UI in the other terminal again:
 
-=== ".NET 8 or above"
+=== ".NET 8, 9, or 10"
 
     --8<-- "snippets/dapr-run-frontend-webapp.md:basic"
 

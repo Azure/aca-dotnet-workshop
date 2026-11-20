@@ -92,7 +92,7 @@ By looking at the cshtml content notice that the page is expecting a query strin
         --8<-- "docs/aca/02-aca-comm/Program-dotnet8.cs"
         ```
 
-    === ".NET 9"
+    === ".NET 9 and 10"
 
         === "Program.cs"
         ```csharp hl_lines="6-15"

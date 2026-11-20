@@ -29,9 +29,9 @@ In this module, we will look into the benefits of optimized containers such as:
 - Potentially less *Common Vulnerabilities and Exposures (CVEs)*.
 - No bloat and unnecessary components such as shells, package managers, etc.
 
-While available prior to .NET 8, the general availability introduction of .NET 8 in November 2023 came with an expanded focus on container optimization. You can apply similar steps for .NET versions newer than 8, but we omit them here for brevity.
+The examples below use .NET 8 image tags. Replace both SDK and ASP.NET image tags with the version matching your project.
 
-**For .NET 9, replace `8.0-jammy` with `9.0-noble`. This also applies to Chiseled images (ie `9.0-noble-chiseled`).**
+**For .NET 9 or 10, replace `8.0` with `9.0` or `10.0`, and `8.0-jammy` with `9.0-noble` or `10.0-noble`. This also applies to chiseled images (for example, `10.0-noble-chiseled`).**
 
 Please ensure you have the Docker daemon ready. Running *Docker Desktop* does it.
 
