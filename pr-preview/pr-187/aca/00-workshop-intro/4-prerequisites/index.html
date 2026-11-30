@@ -1511,15 +1511,28 @@ If you are unsure which version of PowerShell is running, you can execute <code>
 </span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">redisPassword</span>
 </span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12"></a><span class="w">    </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">""</span>
 </span></code></pre></div></td></tr></tbody></table></div>
-<p>Verify Redis with <code>wslc container list</code> and <code>wslc exec workshop-redis redis-cli ping</code> (expect <code>PONG</code>). Start it again after stopping it with <code>wslc start workshop-redis</code>.</p>
-<p>Start the placement service installed by slim initialization in a separate PowerShell terminal, and leave that terminal open while using Dapr:</p>
-<div class="language-powershell highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="p">&amp;</span> <span class="s2">"$env:USERPROFILE\.dapr\bin\placement.exe"</span> <span class="p">-</span><span class="n">-port</span> <span class="n">6050</span> <span class="p">-</span><span class="n">-listen-address</span> <span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span> <span class="p">-</span><span class="n">-healthz-listen-address</span> <span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span> <span class="p">-</span><span class="n">-metrics-listen-address</span> <span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span>
-</span></code></pre></div></td></tr></tbody></table></div>
-<p>Without it, Dapr repeatedly tries to connect to the default placement address. If ports 6050, 8201, 8080, or 9090 are in use, resolve the conflict before starting placement. The workshop's CLI examples disable the scheduler; Zipkin is optional.</p>
-<p>When finished, stop placement with Ctrl+C in its terminal. Stop and remove only the workshop Redis container with <code>wslc stop workshop-redis</code> and <code>wslc remove workshop-redis</code>; its data will be lost.</p>
 </div>
 </div>
 </div>
+<p>Verify Redis with <code>wslc container list</code> and <code>wslc exec workshop-redis redis-cli ping</code> (expect <code>PONG</code>). To stop Redis, run <code>wslc stop workshop-redis</code>. To restart it, run <code>wslc start workshop-redis</code>.</p>
+<div class="language-text highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code>Start the placement service installed by slim initialization in a separate PowerShell terminal, and leave that terminal open while using Dapr:
+
+```powershell
+&amp; "$env:USERPROFILE\.dapr\bin\placement.exe" --port 6050 --listen-address 127.0.0.1 --healthz-listen-address 127.0.0.1 --metrics-listen-address 127.0.0.1
+```
+
+Without it, Dapr repeatedly tries to connect to the default placement address. If ports 6050, 8201, 8080, or 9090 are in use, resolve the conflict before starting placement. The workshop's CLI examples disable the scheduler; Zipkin is optional.
+
+When finished, stop placement with Ctrl+C in its terminal. Stop and remove only the workshop Redis container with `wslc stop workshop-redis` and `wslc remove workshop-redis`; its data will be lost.
+</code></pre></div></td></tr></tbody></table></div>
 <h2 id="set-up-git-repository-variable-scripts">Set up Git Repository &amp; Variable Scripts<a class="headerlink" href="#set-up-git-repository-variable-scripts" title="Permanent link">¶</a></h2>
 <h3 id="git-repository">Git Repository<a class="headerlink" href="#git-repository" title="Permanent link">¶</a></h3>
 <p>This workshop typically spans several days. As such, you may close your tools, end CLI sessions, reboot, or simply want to persist working implementations in a repository as each module builds upon the one before it. A local Git repository can help.</p>
