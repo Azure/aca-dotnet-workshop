@@ -101,7 +101,7 @@ Make sure you have your development environment set up and configured.
         value: ""
     ```
 
-    Verify Redis with `wslc container list` and `wslc exec workshop-redis redis-cli ping` (expect `PONG`). Start it again after stopping it with `wslc start workshop-redis`.
+Verify Redis with `wslc container list` and `wslc exec workshop-redis redis-cli ping` (expect `PONG`). To stop Redis, run `wslc stop workshop-redis`. To restart it, run `wslc start workshop-redis`.
 
     Start the placement service installed by slim initialization in a separate PowerShell terminal, and leave that terminal open while using Dapr:
 
