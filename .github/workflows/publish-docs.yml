@@ -2,6 +2,10 @@ name: Deploy static content to Pages
 
 on:
   workflow_call:
+    inputs:
+      preview-url:
+        type: string
+        required: false
 
 permissions:
   contents: write         # Required for checkout and upload-pages-artifact actions
@@ -15,7 +19,7 @@ jobs:
     name: Deploy
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ inputs.preview-url || steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
