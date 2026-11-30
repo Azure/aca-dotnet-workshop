@@ -20,7 +20,7 @@ Make sure you have your development environment set up and configured.
 1. PowerShell 7.0 or higher version (For Windows Users only!) - [Install](https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-windows?view=powershell-7.4#installing-the-msi-package){target=_blank}
    > [Do not use PowerShell 5.1!](https://github.com/Azure/aca-dotnet-workshop/issues/150){target=_blank}
    > If you are unsure which version of PowerShell is running, you can execute `$PSVersionTable.PSVersion` in a PowerShell terminal.
-1. A local container runtime: Docker Desktop, or **WSL containers (`wslc`) on Windows**. Follow the setup for your choice below.
+1. A local container runtime: [Docker Desktop - Install](https://docs.docker.com/desktop/){target=_blank}, or **WSL containers (`wslc`) on Windows** - [Install WSL](https://learn.microsoft.com/windows/wsl/install){target=_blank}. WSLC is included with WSL 2.9.3 or later; no separate installation is needed. Follow the setup for your choice below.
    > As of November 2024, Docker Desktop continues to be free for education purposes. Please consult the [Docker Desktop license agreement](https://docs.docker.com/subscription/desktop-license/) for any updates.
 1. Visual Studio Code - [Install](https://code.visualstudio.com/){target=_blank}
 1. VS Code Docker extension - [Install](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-docker){target=_blank}
@@ -44,11 +44,23 @@ Make sure you have your development environment set up and configured.
 
 === "WSL containers (Windows)"
 
-    Install or update WSL to version 2.9.3 or later and verify `wslc` using the [WSL containers guide](https://learn.microsoft.com/windows/wsl/tutorials/wsl-containers){target=_blank}. Run the following in PowerShell:
+    If WSL is not installed, open PowerShell as administrator and run:
 
     ```powershell
+    wsl --install
+    ```
+
+    Restart Windows when prompted. Then update WSL and verify that the version is 2.9.3 or later and that WSLC is available:
+
+    ```powershell
+    wsl --update
     wsl --version
     wslc version
+    ```
+
+    See the [WSL containers guide](https://learn.microsoft.com/windows/wsl/tutorials/wsl-containers){target=_blank} for installation and troubleshooting details. Once WSL and the Dapr CLI are installed, initialize Dapr and start Redis:
+
+    ```powershell
     dapr init --slim
     wslc run -d --name workshop-redis -p 127.0.0.1:6379:6379 redis:7
     ```
