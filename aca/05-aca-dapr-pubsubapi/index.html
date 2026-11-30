@@ -1977,7 +1977,7 @@ The below diagram gives a high-level overview of how the Pub/Sub pattern works:<
 <p>If you implemented the Pub/Sub pattern before, you already know that there is a lot of plumbing needed on the publisher and subscriber components in order to publish and consume messages. In addition, each message broker has its own SDK and implementation. So you need to write your code in an abstracted way to hide the specific implementation details for each message broker SDK and make it easier for the publisher and consumers to re-use this functionality. What Dapr offers here is a building block that significantly simplifies implementing Pub/Sub functionality by abstracting the implementation of the provider from the usage of the pattern in the container. Differently, the container does not know who it is interacting with - and this is entirely intentional and favorable for container portability and immutability.</p>
 <p>Put simply, the Dapr Pub/Sub building block provides a platform-agnostic API framework to send and receive messages. Your producer/publisher services publish messages to a named topic. Your consumer services subscribe to a topic to consume messages.</p>
 <h4 id="11-testing-pubsub-locally">1.1 Testing Pub/Sub Locally<a class="headerlink" href="#11-testing-pubsub-locally" title="Permanent link">¶</a></h4>
-<p>To try this out we can directly invoke the Pub/Sub API and publish a message to Redis locally. If you remember from <a href="../03-aca-dapr-integration/">module 3</a>, when we initialized Dapr in a local development environment, it installed Redis container instance locally. Therefore, we can use Redis locally to publish and subscribe to a message.
+<p>To try this out we can directly invoke the Pub/Sub API and publish a message to Redis locally. The <a href="../00-workshop-intro/4-prerequisites/">prerequisites</a> set up Redis for the local development environment, so we can use it to publish and subscribe to a message.
 If you navigate to the path <code>%USERPROFILE%\.dapr\components (assuming you are using windows)</code> you will find a file named <code>pubsub.yaml</code>. Inside this file, you will see the properties needed to access the local Redis instance.
 The publisher/subscriber brokers template component file structure can be found <a href="https://docs.dapr.io/operations/components/setup-pubsub/" target="_blank">here</a>.</p>
 <p>However, we want to have more control and provide our own component file, so let's create Pub/Sub component file in our <strong>components</strong> folder as shown below:</p>
@@ -4526,7 +4526,7 @@ application and start creating new tasks. You should start seeing logs similar t
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-19
+    2026-11-30
   </span>
 
     
