@@ -46,14 +46,55 @@ jobs:
         run: |
           echo "GIT_PYTHON_REFRESH=quiet"
           make build-docs-website
+      - name: Prepare preview
+        if: "! github.event.pull_request.head.repo.fork "
+        id: preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EVENT_ACTION: ${{ github.event.action }}
+        run: |
+          if [[ ! "$PR_NUMBER" =~ ^[0-9]+$ ]]; then
+            echo "::error::Invalid pull request number"
+            exit 1
+          fi
+          echo "target=pr-preview/pr-$PR_NUMBER" >> "$GITHUB_OUTPUT"
+          if [[ "$EVENT_ACTION" == "closed" ]]; then
+            folder=".preview-empty-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+            mkdir "$folder"
+            echo "folder=$folder" >> "$GITHUB_OUTPUT"
+          else
+            pages_url=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.html_url')
+            if [[ ! "$pages_url" =~ ^https://[^[:space:]]+$ ]]; then
+              echo "::error::Unable to determine the GitHub Pages URL"
+              exit 1
+            fi
+            echo "folder=dist" >> "$GITHUB_OUTPUT"
+            echo "url=${pages_url%/}/pr-preview/pr-$PR_NUMBER/" >> "$GITHUB_OUTPUT"
+          fi
       - name: Release preview to branch
         if: "! github.event.pull_request.head.repo.fork "
-        uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
         with:
-          source-dir: ./dist/
-          preview-branch: gh-pages
-          umbrella-dir: pr-preview
-          action: auto
+          folder: ${{ steps.preview.outputs.folder }}
+          branch: gh-pages
+          target-folder: ${{ steps.preview.outputs.target }}
+          force: false
+      - name: Comment on preview
+        if: "! github.event.pull_request.head.repo.fork && github.event.action != 'closed' "
+        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        with:
+          header: pr-preview
+          message: |
+            :rocket: View preview at ${{ steps.preview.outputs.url }}
+
+            Built to [gh-pages](${{ github.server_url }}/${{ github.repository }}/tree/gh-pages). Preview will be ready when the [GitHub Pages deployment](${{ github.server_url }}/${{ github.repository }}/deployments) is complete.
+      - name: Comment on preview removal
+        if: "! github.event.pull_request.head.repo.fork && github.event.action == 'closed' "
+        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        with:
+          header: pr-preview
+          message: Preview removed because the pull request was closed.
   publish-preview-docs:
     if: "! github.event.pull_request.head.repo.fork "
     name: Preview
