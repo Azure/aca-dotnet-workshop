@@ -37,7 +37,7 @@ Put simply, the Dapr Pub/Sub building block provides a platform-agnostic API fra
 
 #### 1.1 Testing Pub/Sub Locally
 
-To try this out we can directly invoke the Pub/Sub API and publish a message to Redis locally. If you remember from [module 3](../../aca/03-aca-dapr-integration/index.md), when we initialized Dapr in a local development environment, it installed Redis container instance locally. Therefore, we can use Redis locally to publish and subscribe to a message.
+To try this out we can directly invoke the Pub/Sub API and publish a message to Redis locally. The [prerequisites](../00-workshop-intro/4-prerequisites.md) set up Redis for the local development environment, so we can use it to publish and subscribe to a message.
 If you navigate to the path `%USERPROFILE%\.dapr\components (assuming you are using windows)` you will find a file named `pubsub.yaml`. Inside this file, you will see the properties needed to access the local Redis instance.
 The publisher/subscriber brokers template component file structure can be found [here](https://docs.dapr.io/operations/components/setup-pubsub/){target=_blank}.
 

@@ -27,6 +27,15 @@ Using bash terminal or wsl terminal, navigate to the repo root folder and run th
 make docs-local
 ```
 
+On Windows, you can instead use WSLC from PowerShell in the repository root:
+
+```powershell
+wslc build -t aca-workshop-docs .\docs
+wslc run --rm -it -p 8000:8000 -v "${PWD}:/docs" aca-workshop-docs
+```
+
+Open [http://localhost:8000](http://localhost:8000) and press Ctrl+C in the terminal to stop the server. Use a Windows path for the bind mount; a WSL path such as `/mnt/c/...` is not interchangeable with it.
+
 ### Using GitHub Codespaces
 
 This repo has a github codespaces dev container defined. This container is based on ubuntu 20.04 and contains all the libraries and components to run github pages locally in Github Codespaces. To test your changes follow these steps:

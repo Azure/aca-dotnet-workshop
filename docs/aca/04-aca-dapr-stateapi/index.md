@@ -29,7 +29,7 @@ Moreover, we will use Redis to store tasks when we are running the application l
 
 ![dapr-stateapi-cosmosdb](../../assets/images/04-aca-dapr-stateapi/dapr-stateapi-cosmosdb.jpg)
 
-Dapr's state management API allows you to save, read, and query key/value pairs in the supported state stores. To try this out, and without doing any code changes or installing any NuGet packages, we can directly invoke the State Management API and store the data on Redis locally. When you initialized Dapr in your local development environment, it installed Redis container instance locally. So we can use Redis locally to store and retrieve state. If you navigate to the path `%USERPROFILE%\.dapr\components` (assuming you are using Windows) you will find a file named `statestore.yaml`. Inside this file, you will see the properties needed to access the local Redis instance. The [state store template component file structure](https://docs.dapr.io/operations/components/setup-state-store/){target=_blank} can be found on this link.
+Dapr's state management API allows you to save, read, and query key/value pairs in the supported state stores. To try this out, and without doing any code changes or installing any NuGet packages, we can directly invoke the State Management API and store the data on Redis locally. Redis was set up during the [prerequisites](../00-workshop-intro/4-prerequisites.md). If you navigate to the path `%USERPROFILE%\.dapr\components` (assuming you are using Windows) you will find a file named `statestore.yaml`. Inside this file, you will see the properties needed to access the local Redis instance. The [state store template component file structure](https://docs.dapr.io/operations/components/setup-state-store/){target=_blank} can be found on this link.
 
 To try out the State Management APIs, run the Backend API from VS Code by running the following command.
 
@@ -86,16 +86,16 @@ To see the results visually, you can install a VS Code extension to connect to R
 Once you install the extension it will add a tab under the explorer section of VS Code called "REDIS XPLORER". Next you will need to connect to the Redis server locally by adding a new "REDIS XPLORER" profile. Click on the + sign in the "REDIS XPLORER" section in VS Code.
 This will ask you to enter the nickname (e.g. *dapr_redis*) as well as the hostname and port. For the hostname and port you can get this information by executing the following command in your powershell terminal:
 
-=== "PowerShell"
+=== "Docker"
     ```shell
     docker ps
     ```
-=== "Bash"
+=== "WSLC (Windows)"
     ```shell
-    docker ps
+    wslc container list
     ```
 
-Look under the Ports column and use the server and port specified there. In the image below the server is `0.0.0.0` and the port is `6379`. Use the values that you see on your own terminal. Leave the password empty.
+Use `localhost` as the hostname and the published Redis port (normally `6379`); leave the password empty. The Docker example below shows the port under the Ports column.
 
 ![dapr-stateapi-redis](../../assets/images/04-aca-dapr-stateapi/docker_redis.png)
 
