@@ -30,6 +30,8 @@ jobs:
   preview-docs:
     runs-on: ubuntu-latest
     name: Build
+    outputs:
+      preview-url: ${{ steps.preview.outputs.url }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up Python
@@ -100,3 +102,5 @@ jobs:
     name: Preview
     needs: preview-docs
     uses: ./.github/workflows/publish-docs.yml
+    with:
+      preview-url: ${{ needs.preview-docs.outputs.preview-url }}
