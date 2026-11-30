@@ -33,7 +33,7 @@ While available prior to .NET 8, the general availability introduction of .NET 8
 
 **For .NET 9, replace `8.0-jammy` with `9.0-noble`. This also applies to Chiseled images (ie `9.0-noble-chiseled`).**
 
-Please ensure you have the Docker daemon ready. Running *Docker Desktop* does it.
+Start Docker Desktop before running the commands below. On Windows, you can instead use WSLC as configured in the [prerequisites](../00-workshop-intro/4-prerequisites.md): replace `docker` with `wslc` in the PowerShell build and image-list commands in this module. The Dockerfiles and build contexts are the same; images in the two runtimes are stored separately.
 
 #### 1.1 The Status Quo
 
@@ -174,7 +174,7 @@ Run the following commands from the project root directory to build the chiseled
 === "PowerShell"
     ```shell
     docker build -t backend-api-chiseled `
-    -f .\Tracker.TasksManager.Backend.Api\Dockerfile.chiseled `
+    -f .\TasksTracker.TasksManager.Backend.Api\Dockerfile.chiseled `
     .\TasksTracker.TasksManager.Backend.Api
 
     docker build -t backend-svc-chiseled `
@@ -190,7 +190,7 @@ Run the following commands from the project root directory to build the chiseled
 === "Bash"
     ```shell
     docker build -t backend-api-chiseled \
-    -f ./Tracker.TasksManager.Backend.Api/Dockerfile.chiseled \
+    -f ./TasksTracker.TasksManager.Backend.Api/Dockerfile.chiseled \
     ./TasksTracker.TasksManager.Backend.Api
 
     docker build -t backend-svc-chiseled \
