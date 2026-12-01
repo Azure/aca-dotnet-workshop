@@ -85,6 +85,13 @@ By looking at the cshtml content notice that the page is expecting a query strin
 
 - Now we will inject an HTTP client factory and define environment variables. To do so, we will register the HttpClientFactory named `BackEndApiExternal` to make it available for injection in controllers. Open the `Program.cs` file and update it with highlighted code below. Your file may be flattened rather than indented and not contain some of the below elements. Don't worry. Just place the highlighted lines in the right spot:
 
+    === ".NET 11"
+
+        === "Program.cs"
+        ```csharp hl_lines="6-15"
+        --8<-- "docs/aca/02-aca-comm/Program-dotnet11.cs"
+        ```
+
     === ".NET 8"
 
         === "Program.cs"

@@ -6,7 +6,7 @@
                         "type": "coreclr",
                         "request": "launch",
                         "preLaunchTask": "build-webapp-ui",
-                        "program": "${workspaceFolder}/TasksTracker.WebPortal.Frontend.Ui/bin/Debug/net10.0/TasksTracker.WebPortal.Frontend.Ui.dll",
+                        "program": "${workspaceFolder}/TasksTracker.WebPortal.Frontend.Ui/bin/Debug/net11.0/TasksTracker.WebPortal.Frontend.Ui.dll",
                         "args": [],
                         "cwd": "${workspaceFolder}/TasksTracker.WebPortal.Frontend.Ui",
                         "stopAtEntry": false,
@@ -26,7 +26,7 @@
                         "type": "coreclr",
                         "request": "launch",
                         "preLaunchTask": "build-backend-api",
-                        "program": "${workspaceFolder}/TasksTracker.TasksManager.Backend.Api/bin/Debug/net10.0/TasksTracker.TasksManager.Backend.Api.dll",
+                        "program": "${workspaceFolder}/TasksTracker.TasksManager.Backend.Api/bin/Debug/net11.0/TasksTracker.TasksManager.Backend.Api.dll",
                         "args": [],
                         "cwd": "${workspaceFolder}/TasksTracker.TasksManager.Backend.Api",
                         "stopAtEntry": false,
@@ -46,7 +46,7 @@
                         "type": "coreclr",
                         "request": "launch",
                         "preLaunchTask": "build-processor-svc",
-                        "program": "${workspaceFolder}/TasksTracker.Processor.Backend.Svc/bin/Debug/net10.0/TasksTracker.Processor.Backend.Svc.dll",
+                        "program": "${workspaceFolder}/TasksTracker.Processor.Backend.Svc/bin/Debug/net11.0/TasksTracker.Processor.Backend.Svc.dll",
                         "args": [],
                         "cwd": "${workspaceFolder}/TasksTracker.Processor.Backend.Svc",
                         "stopAtEntry": false,
@@ -71,7 +71,7 @@
                         "type": "coreclr",
                         "request": "launch",
                         "preLaunchTask": "backend-api-dapr-debug",
-                        "program": "${workspaceFolder}/TasksTracker.TasksManager.Backend.Api/bin/Debug/net10.0/TasksTracker.TasksManager.Backend.Api.dll",
+                        "program": "${workspaceFolder}/TasksTracker.TasksManager.Backend.Api/bin/Debug/net11.0/TasksTracker.TasksManager.Backend.Api.dll",
                         "args": [],
                         "cwd": "${workspaceFolder}/TasksTracker.TasksManager.Backend.Api",
                         "stopAtEntry": false,
@@ -92,7 +92,7 @@
                         "type": "coreclr",
                         "request": "launch",
                         "preLaunchTask": "webapp-ui-dapr-debug",
-                        "program": "${workspaceFolder}/TasksTracker.WebPortal.Frontend.Ui/bin/Debug/net10.0/TasksTracker.WebPortal.Frontend.Ui.dll",
+                        "program": "${workspaceFolder}/TasksTracker.WebPortal.Frontend.Ui/bin/Debug/net11.0/TasksTracker.WebPortal.Frontend.Ui.dll",
                         "args": [],
                         "cwd": "${workspaceFolder}/TasksTracker.WebPortal.Frontend.Ui",
                         "stopAtEntry": false,
@@ -113,6 +113,129 @@
                         "type": "coreclr",
                         "request": "launch",
                         "preLaunchTask": "processor-svc-dapr-debug",
+                        "program": "${workspaceFolder}/TasksTracker.Processor.Backend.Svc/bin/Debug/net11.0/TasksTracker.Processor.Backend.Svc.dll",
+                        "args": [],
+                        "cwd": "${workspaceFolder}/TasksTracker.Processor.Backend.Svc",
+                        "stopAtEntry": false,
+                        "serverReadyAction": {
+                                "action": "openExternally",
+                                "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+                        },
+                        "env": {
+                                "ASPNETCORE_ENVIRONMENT": "Development"
+                        },
+                        "sourceFileMap": {
+                                "/Views": "${workspaceFolder}/Views"
+                        },
+                        "postDebugTask": "processor-svc-daprd-down"
+                },
+                {
+                        "name": "Launch (web app) - .NET 10",
+                        "type": "coreclr",
+                        "request": "launch",
+                        "preLaunchTask": "build-webapp-ui-net10",
+                        "program": "${workspaceFolder}/TasksTracker.WebPortal.Frontend.Ui/bin/Debug/net10.0/TasksTracker.WebPortal.Frontend.Ui.dll",
+                        "args": [],
+                        "cwd": "${workspaceFolder}/TasksTracker.WebPortal.Frontend.Ui",
+                        "stopAtEntry": false,
+                        "serverReadyAction": {
+                                "action": "openExternally",
+                                "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+                        },
+                        "env": {
+                                "ASPNETCORE_ENVIRONMENT": "Development"
+                        },
+                        "sourceFileMap": {
+                                "/Views": "${workspaceFolder}/Views"
+                        }
+                },
+                {
+                        "name": "Launch (backend api) - .NET 10",
+                        "type": "coreclr",
+                        "request": "launch",
+                        "preLaunchTask": "build-backend-api-net10",
+                        "program": "${workspaceFolder}/TasksTracker.TasksManager.Backend.Api/bin/Debug/net10.0/TasksTracker.TasksManager.Backend.Api.dll",
+                        "args": [],
+                        "cwd": "${workspaceFolder}/TasksTracker.TasksManager.Backend.Api",
+                        "stopAtEntry": false,
+                        "serverReadyAction": {
+                                "action": "openExternally",
+                                "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+                        },
+                        "env": {
+                                "ASPNETCORE_ENVIRONMENT": "Development"
+                        },
+                        "sourceFileMap": {
+                                "/Views": "${workspaceFolder}/Views"
+                        }
+                },
+                {
+                        "name": "Launch (background processor) - .NET 10",
+                        "type": "coreclr",
+                        "request": "launch",
+                        "preLaunchTask": "build-processor-svc-net10",
+                        "program": "${workspaceFolder}/TasksTracker.Processor.Backend.Svc/bin/Debug/net10.0/TasksTracker.Processor.Backend.Svc.dll",
+                        "args": [],
+                        "cwd": "${workspaceFolder}/TasksTracker.Processor.Backend.Svc",
+                        "stopAtEntry": false,
+                        "serverReadyAction": {
+                                "action": "openExternally",
+                                "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+                        },
+                        "env": {
+                                "ASPNETCORE_ENVIRONMENT": "Development"
+                        },
+                        "sourceFileMap": {
+                                "/Views": "${workspaceFolder}/Views"
+                        }
+                },
+                {
+                        "name": "Launch (backend api) with Dapr - .NET 10",
+                        "type": "coreclr",
+                        "request": "launch",
+                        "preLaunchTask": "backend-api-dapr-debug-net10",
+                        "program": "${workspaceFolder}/TasksTracker.TasksManager.Backend.Api/bin/Debug/net10.0/TasksTracker.TasksManager.Backend.Api.dll",
+                        "args": [],
+                        "cwd": "${workspaceFolder}/TasksTracker.TasksManager.Backend.Api",
+                        "stopAtEntry": false,
+                        "serverReadyAction": {
+                                "action": "openExternally",
+                                "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+                        },
+                        "env": {
+                                "ASPNETCORE_ENVIRONMENT": "Development"
+                        },
+                        "sourceFileMap": {
+                                "/Views": "${workspaceFolder}/Views"
+                        },
+                        "postDebugTask": "daprd-down-backend-api"
+                },
+                {
+                        "name": "Launch (web app) with Dapr - .NET 10",
+                        "type": "coreclr",
+                        "request": "launch",
+                        "preLaunchTask": "webapp-ui-dapr-debug-net10",
+                        "program": "${workspaceFolder}/TasksTracker.WebPortal.Frontend.Ui/bin/Debug/net10.0/TasksTracker.WebPortal.Frontend.Ui.dll",
+                        "args": [],
+                        "cwd": "${workspaceFolder}/TasksTracker.WebPortal.Frontend.Ui",
+                        "stopAtEntry": false,
+                        "serverReadyAction": {
+                                "action": "openExternally",
+                                "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+                        },
+                        "env": {
+                                "ASPNETCORE_ENVIRONMENT": "Development"
+                        },
+                        "sourceFileMap": {
+                                "/Views": "${workspaceFolder}/Views"
+                        },
+                        "postDebugTask": "webapp-ui-daprd-down"
+                },
+                {
+                        "name": "Launch (background processor) with Dapr - .NET 10",
+                        "type": "coreclr",
+                        "request": "launch",
+                        "preLaunchTask": "processor-svc-dapr-debug-net10",
                         "program": "${workspaceFolder}/TasksTracker.Processor.Backend.Svc/bin/Debug/net10.0/TasksTracker.Processor.Backend.Svc.dll",
                         "args": [],
                         "cwd": "${workspaceFolder}/TasksTracker.Processor.Backend.Svc",
@@ -133,12 +256,22 @@
         "compounds": [
                 {
                         "name": "RunAll",
-                        "configurations": ["Launch (web app)", "Launch (backend api)", "Launch (background processor)",],
+                        "configurations": ["Launch (web app)", "Launch (backend api)", "Launch (background processor)"],
                         "stopAll": true
                 },
                 {
                         "name": "RunAll with Dapr",
-                        "configurations": [ "Launch (backend api) with Dapr", "Launch (web app) with Dapr", "Launch (background processor) with Dapr", ],
+                        "configurations": ["Launch (backend api) with Dapr", "Launch (web app) with Dapr", "Launch (background processor) with Dapr"],
+                        "stopAll": true
+                },
+                {
+                        "name": "RunAll - .NET 10",
+                        "configurations": ["Launch (web app) - .NET 10", "Launch (backend api) - .NET 10", "Launch (background processor) - .NET 10"],
+                        "stopAll": true
+                },
+                {
+                        "name": "RunAll with Dapr - .NET 10",
+                        "configurations": ["Launch (backend api) with Dapr - .NET 10", "Launch (web app) with Dapr - .NET 10", "Launch (background processor) with Dapr - .NET 10"],
                         "stopAll": true
                 }
         ]

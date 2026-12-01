@@ -8,6 +8,9 @@
                         "args": [
                                 "build",
                                 "${workspaceFolder}/TasksTracker.TasksManager.Backend.Api/TasksTracker.TasksManager.Backend.Api.csproj",
+                                "--framework",
+                                "net11.0",
+                                "-p:TargetFrameworks=net11.0",
                                 "/property:GenerateFullPaths=true",
                                 "/consoleloggerparameters:NoSummary"
                         ],
@@ -20,6 +23,9 @@
                         "args": [
                                 "publish",
                                 "${workspaceFolder}/TasksTracker.TasksManager.Backend.Api/TasksTracker.TasksManager.Backend.Api.csproj",
+                                "--framework",
+                                "net11.0",
+                                "-p:TargetFrameworks=net11.0",
                                 "/property:GenerateFullPaths=true",
                                 "/consoleloggerparameters:NoSummary"
                         ],
@@ -33,7 +39,10 @@
                                 "watch",
                                 "run",
                                 "--project",
-                                "${workspaceFolder}/TasksTracker.TasksManager.Backend.Api/TasksTracker.TasksManager.Backend.Api.csproj"
+                                "${workspaceFolder}/TasksTracker.TasksManager.Backend.Api/TasksTracker.TasksManager.Backend.Api.csproj",
+                                "--framework",
+                                "net11.0",
+                                "--property:TargetFrameworks=net11.0"
                         ],
                         "problemMatcher": "$msCompile"
                 },
@@ -44,6 +53,9 @@
                         "args": [
                                 "build",
                                 "${workspaceFolder}/TasksTracker.WebPortal.Frontend.Ui/TasksTracker.WebPortal.Frontend.Ui.csproj",
+                                "--framework",
+                                "net11.0",
+                                "-p:TargetFrameworks=net11.0",
                                 "/property:GenerateFullPaths=true",
                                 "/consoleloggerparameters:NoSummary"
                         ],
@@ -56,6 +68,9 @@
                         "args": [
                                 "publish",
                                 "${workspaceFolder}/TasksTracker.WebPortal.Frontend.Ui/TasksTracker.WebPortal.Frontend.Ui.csproj",
+                                "--framework",
+                                "net11.0",
+                                "-p:TargetFrameworks=net11.0",
                                 "/property:GenerateFullPaths=true",
                                 "/consoleloggerparameters:NoSummary"
                         ],
@@ -69,7 +84,10 @@
                                 "watch",
                                 "run",
                                 "--project",
-                                "${workspaceFolder}/TasksTracker.WebPortal.Frontend.Ui/TasksTracker.WebPortal.Frontend.Ui.csproj"
+                                "${workspaceFolder}/TasksTracker.WebPortal.Frontend.Ui/TasksTracker.WebPortal.Frontend.Ui.csproj",
+                                "--framework",
+                                "net11.0",
+                                "--property:TargetFrameworks=net11.0"
                         ],
                         "problemMatcher": "$msCompile"
                 },
@@ -80,6 +98,9 @@
                         "args": [
                                 "build",
                                 "${workspaceFolder}/TasksTracker.Processor.Backend.Svc/TasksTracker.Processor.Backend.Svc.csproj",
+                                "--framework",
+                                "net11.0",
+                                "-p:TargetFrameworks=net11.0",
                                 "/property:GenerateFullPaths=true",
                                 "/consoleloggerparameters:NoSummary"
                         ],
@@ -92,6 +113,9 @@
                         "args": [
                                 "publish",
                                 "${workspaceFolder}/TasksTracker.Processor.Backend.Svc/TasksTracker.Processor.Backend.Svc.csproj",
+                                "--framework",
+                                "net11.0",
+                                "-p:TargetFrameworks=net11.0",
                                 "/property:GenerateFullPaths=true",
                                 "/consoleloggerparameters:NoSummary"
                         ],
@@ -105,7 +129,130 @@
                                 "watch",
                                 "run",
                                 "--project",
-                                "${workspaceFolder}/TasksTracker.Processor.Backend.Svc/TasksTracker.Processor.Backend.Svc.csproj"
+                                "${workspaceFolder}/TasksTracker.Processor.Backend.Svc/TasksTracker.Processor.Backend.Svc.csproj",
+                                "--framework",
+                                "net11.0",
+                                "--property:TargetFrameworks=net11.0"
+                        ],
+                        "problemMatcher": "$msCompile"
+                },
+                {
+                        "label": "build-backend-api-net10",
+                        "command": "dotnet",
+                        "type": "process",
+                        "args": [
+                                "build",
+                                "${workspaceFolder}/TasksTracker.TasksManager.Backend.Api/TasksTracker.TasksManager.Backend.Api.csproj",
+                                "--framework", "net10.0",
+                                "-p:TargetFrameworks=net10.0",
+                                "/property:GenerateFullPaths=true",
+                                "/consoleloggerparameters:NoSummary"
+                        ],
+                        "problemMatcher": "$msCompile"
+                },
+                {
+                        "label": "publish-backend-api-net10",
+                        "command": "dotnet",
+                        "type": "process",
+                        "args": [
+                                "publish",
+                                "${workspaceFolder}/TasksTracker.TasksManager.Backend.Api/TasksTracker.TasksManager.Backend.Api.csproj",
+                                "--framework", "net10.0",
+                                "-p:TargetFrameworks=net10.0",
+                                "/property:GenerateFullPaths=true",
+                                "/consoleloggerparameters:NoSummary"
+                        ],
+                        "problemMatcher": "$msCompile"
+                },
+                {
+                        "label": "watch-backend-api-net10",
+                        "command": "dotnet",
+                        "type": "process",
+                        "args": [
+                                "watch", "run", "--project",
+                                "${workspaceFolder}/TasksTracker.TasksManager.Backend.Api/TasksTracker.TasksManager.Backend.Api.csproj",
+                                "--framework", "net10.0",
+                                "--property:TargetFrameworks=net10.0"
+                        ],
+                        "problemMatcher": "$msCompile"
+                },
+                {
+                        "label": "build-webapp-ui-net10",
+                        "command": "dotnet",
+                        "type": "process",
+                        "args": [
+                                "build",
+                                "${workspaceFolder}/TasksTracker.WebPortal.Frontend.Ui/TasksTracker.WebPortal.Frontend.Ui.csproj",
+                                "--framework", "net10.0",
+                                "-p:TargetFrameworks=net10.0",
+                                "/property:GenerateFullPaths=true",
+                                "/consoleloggerparameters:NoSummary"
+                        ],
+                        "problemMatcher": "$msCompile"
+                },
+                {
+                        "label": "publish-webapp-ui-net10",
+                        "command": "dotnet",
+                        "type": "process",
+                        "args": [
+                                "publish",
+                                "${workspaceFolder}/TasksTracker.WebPortal.Frontend.Ui/TasksTracker.WebPortal.Frontend.Ui.csproj",
+                                "--framework", "net10.0",
+                                "-p:TargetFrameworks=net10.0",
+                                "/property:GenerateFullPaths=true",
+                                "/consoleloggerparameters:NoSummary"
+                        ],
+                        "problemMatcher": "$msCompile"
+                },
+                {
+                        "label": "watch-webapp-ui-net10",
+                        "command": "dotnet",
+                        "type": "process",
+                        "args": [
+                                "watch", "run", "--project",
+                                "${workspaceFolder}/TasksTracker.WebPortal.Frontend.Ui/TasksTracker.WebPortal.Frontend.Ui.csproj",
+                                "--framework", "net10.0",
+                                "--property:TargetFrameworks=net10.0"
+                        ],
+                        "problemMatcher": "$msCompile"
+                },
+                {
+                        "label": "build-processor-svc-net10",
+                        "command": "dotnet",
+                        "type": "process",
+                        "args": [
+                                "build",
+                                "${workspaceFolder}/TasksTracker.Processor.Backend.Svc/TasksTracker.Processor.Backend.Svc.csproj",
+                                "--framework", "net10.0",
+                                "-p:TargetFrameworks=net10.0",
+                                "/property:GenerateFullPaths=true",
+                                "/consoleloggerparameters:NoSummary"
+                        ],
+                        "problemMatcher": "$msCompile"
+                },
+                {
+                        "label": "publish-processor-svc-net10",
+                        "command": "dotnet",
+                        "type": "process",
+                        "args": [
+                                "publish",
+                                "${workspaceFolder}/TasksTracker.Processor.Backend.Svc/TasksTracker.Processor.Backend.Svc.csproj",
+                                "--framework", "net10.0",
+                                "-p:TargetFrameworks=net10.0",
+                                "/property:GenerateFullPaths=true",
+                                "/consoleloggerparameters:NoSummary"
+                        ],
+                        "problemMatcher": "$msCompile"
+                },
+                {
+                        "label": "watch-processor-svc-net10",
+                        "command": "dotnet",
+                        "type": "process",
+                        "args": [
+                                "watch", "run", "--project",
+                                "${workspaceFolder}/TasksTracker.Processor.Backend.Svc/TasksTracker.Processor.Backend.Svc.csproj",
+                                "--framework", "net10.0",
+                                "--property:TargetFrameworks=net10.0"
                         ],
                         "problemMatcher": "$msCompile"
                 },
@@ -123,6 +270,16 @@
                         }
                 },
                 {
+                        "label": "build-all-net10",
+                        "dependsOn": [
+                                "build-backend-api-net10",
+                                "build-webapp-ui-net10",
+                                "build-processor-svc-net10"
+                        ],
+                        "problemMatcher": [],
+                        "group": "build"
+                },
+                {
                         "appId": "tasksmanager-backend-api",
                         "appPort": 7088,
                         "httpPort": 3500,
@@ -131,6 +288,17 @@
                         "label": "backend-api-dapr-debug",
                         "type": "dapr",
                         "dependsOn": "build-backend-api",
+                        "componentsPath": "./components"
+                },
+                {
+                        "appId": "tasksmanager-backend-api",
+                        "appPort": 7088,
+                        "httpPort": 3500,
+                        "grpcPort": 50001,
+                        "appSsl": true,
+                        "label": "backend-api-dapr-debug-net10",
+                        "type": "dapr",
+                        "dependsOn": "build-backend-api-net10",
                         "componentsPath": "./components"
                 },
                 {
@@ -150,6 +318,16 @@
                 },
                 {
                         "appId": "tasksmanager-frontend-webapp",
+                        "appPort": 7208,
+                        "httpPort": 3501,
+                        "grpcPort": 50002,
+                        "appSsl": true,
+                        "label": "webapp-ui-dapr-debug-net10",
+                        "type": "dapr",
+                        "dependsOn": "build-webapp-ui-net10"
+                },
+                {
+                        "appId": "tasksmanager-frontend-webapp",
                         "label": "webapp-ui-daprd-down",
                         "type": "daprd-down"
                 },
@@ -162,6 +340,17 @@
                         "label": "processor-svc-dapr-debug",
                         "type": "dapr",
                         "dependsOn": "build-processor-svc",
+                        "componentsPath": "./components"
+                },
+                {
+                        "appId": "tasksmanager-backend-processor",
+                        "appPort": 7263,
+                        "httpPort": 3502,
+                        "grpcPort": 50003,
+                        "appSsl": true,
+                        "label": "processor-svc-dapr-debug-net10",
+                        "type": "dapr",
+                        "dependsOn": "build-processor-svc-net10",
                         "componentsPath": "./components"
                 },
                 {

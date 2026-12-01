@@ -148,6 +148,14 @@ You are now ready to run the applications locally using the Dapr sidecar in a se
 
 - Install Dapr SDK for .NET Core in the Frontend Web APP, so we can use the service discovery and service invocation offered by Dapr Sidecar. To do so, add below nuget package to the project.
 
+    === ".NET 11"
+
+        === "TasksTracker.WebPortal.Frontend.Ui.csproj"
+
+            ```xml hl_lines="9-11"
+            --8<-- "docs/aca/03-aca-dapr-integration/Frontend.Ui-dotnet11.csproj"
+            ```
+
     === ".NET 8"
 
         === "TasksTracker.WebPortal.Frontend.Ui.csproj"
@@ -173,6 +181,14 @@ You are now ready to run the applications locally using the Dapr sidecar in a se
             ```
 
     - Next, open the file `Programs.cs` of the Frontend Web App and register the DaprClient as the highlighted below.
+
+    === ".NET 11"
+
+        === "Program.cs"
+
+            ```csharp hl_lines="6"
+            --8<-- "docs/aca/03-aca-dapr-integration/Program-dotnet11.cs"
+            ```
 
     === ".NET 8"
 
