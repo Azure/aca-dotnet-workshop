@@ -1857,7 +1857,7 @@
 <p><strong>Note About Setting Minimum Replicas To 0:</strong>
 * We can set the minimum number of replicas to <code>zero</code> to avoid any charges when the backend processor is not processing any message from Azure Service Bus Topic, but this will impact running the other features within this backend processor such as the periodic cron job as well as the external input bidding and output bindings. We are configuring the minimum number of replicas to one, ensuring that a backend processor instance is always running and capable of handling tasks, even if there are no messages being received by the Azure Service Bus Topic.</p>
 <ul>
-<li>When the single replica of the backend processor is not doing anything, it will be running in an <code>idle mode</code>. When the replica is in idle mode usage is charged at a reduced idle rate. A replica enters an active mode and is charged at the active rate when it is starting up, and when it is processing requests. For more details about the ACA pricing visit this <a href="https://azure.microsoft.com/pricing/details/container-apps/" target="_blank">link</a>.</li>
+<li>When the single replica of the backend processor is not doing anything, it will be running in an <code>idle mode</code>. When the replica is in idle mode usage is charged at a reduced idle rate. A replica enters an active mode and is charged at the active rate when it is starting up, and when it is processing requests. For more details about the ACA pricing, visit the <a href="https://azure.microsoft.com/pricing/details/container-apps/" target="_blank">Azure Container Apps pricing page</a>.</li>
 </ul>
 </div>
 <h3 id="4-scaling-testing">4. Scaling Testing<a class="headerlink" href="#4-scaling-testing" title="Permanent link">¶</a></h3>

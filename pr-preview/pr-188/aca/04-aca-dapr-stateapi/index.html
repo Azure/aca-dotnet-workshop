@@ -2882,7 +2882,7 @@ Basically, the uri should have the following structure: <a href="https://COSMOS_
 <li>We've used the name <code>statestore</code> which should match the name of statestore we've used in the <code>TaskStoreManager.cs</code> file. As well, we have set the metadata key/value to allow us to connect to Azure Cosmos DB.</li>
 <li>We've updated the other metadata keys such as <code>database</code>, <code>collection</code>, etc... to match the values of your Cosmos DB instance. For full metadata specs, you can check this <a href="https://docs.dapr.io/reference/components-reference/supported-state-stores/setup-azure-cosmosdb/" target="_blank">page</a>.</li>
 <li>By default, all dapr-enabled container apps within the same environment will load the full set of deployed components. By adding <code>scopes</code> to a component, you tell the Dapr sidecars for each respective container app which components to load at runtime.
-Using scopes is recommended for production workloads. In our case, we have set the scopes to <code>tasksmanager-backend-api</code> which represents the dapr-app-id which is associated to the container app that needs access to Azure Cosmos DB State Store as this will be the application that needs access to Azure Cosmos DB State Store. More about scopes can be found on this <a href="https://learn.microsoft.com/azure/container-apps/dapr-overview?tabs=bicep1%2Cyaml#component-scopes" target="_blank">link</a>.</li>
+Using scopes is recommended for production workloads. In our case, we have set the scopes to <code>tasksmanager-backend-api</code> which represents the dapr-app-id which is associated to the container app that needs access to Azure Cosmos DB State Store as this will be the application that needs access to Azure Cosmos DB State Store. Learn more about <a href="https://learn.microsoft.com/azure/container-apps/dapr-overview?tabs=bicep1%2Cyaml#component-scopes" target="_blank">Dapr component scopes</a>.</li>
 </ul>
 </details>
 <div class="admonition note">
@@ -3090,7 +3090,7 @@ Keep a note of the property <code>principalId</code> as we are going to use it i
 </span></code></pre></div></td></tr></tbody></table></div>
 <h4 id="332-assign-the-container-app-system-identity-to-the-built-in-cosmos-db-role">3.3.2 Assign the Container App System-Identity To the Built-in Cosmos DB Role<a class="headerlink" href="#332-assign-the-container-app-system-identity-to-the-built-in-cosmos-db-role" title="Permanent link">¶</a></h4>
 <p>Next, we need to associate the container app system-identity with the target Cosmos DB resource.
-You can read more about Azure built-in roles for Cosmos DB or how to create custom fine-tuned roles <a href="https://learn.microsoft.com/azure/cosmos-db/how-to-setup-rbac#built-in-role-definitions" target="_blank">here</a>.
+Read about <a href="https://learn.microsoft.com/azure/cosmos-db/how-to-setup-rbac#built-in-role-definitions" target="_blank">Cosmos DB built-in role definitions</a> and how to create custom fine-tuned roles.
 Run the command below to associate the container app <code>system-assigned</code> identity with <code>Cosmos DB Built-in Data Contributor</code> role.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
