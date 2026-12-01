@@ -1564,8 +1564,8 @@
 <li>Potentially less <em>Common Vulnerabilities and Exposures (CVEs)</em>.</li>
 <li>No bloat and unnecessary components such as shells, package managers, etc.</li>
 </ul>
-<p>While available prior to .NET 8, the general availability introduction of .NET 8 in November 2023 came with an expanded focus on container optimization. You can apply similar steps for .NET versions newer than 8, but we omit them here for brevity.</p>
-<p><strong>For .NET 9, replace <code>8.0-jammy</code> with <code>9.0-noble</code>. This also applies to Chiseled images (ie <code>9.0-noble-chiseled</code>).</strong></p>
+<p>The examples below use .NET 8 image tags. Replace both SDK and ASP.NET image tags with the version matching your project.</p>
+<p><strong>For .NET 9 or 10, replace <code>8.0</code> with <code>9.0</code> or <code>10.0</code>, and <code>8.0-jammy</code> with <code>9.0-noble</code> or <code>10.0-noble</code>. This also applies to chiseled images (for example, <code>10.0-noble-chiseled</code>).</strong></p>
 <p>Start Docker Desktop before running the commands below. On Windows, you can instead use WSLC as configured in the <a href="../00-workshop-intro/4-prerequisites/">prerequisites</a>: replace <code>docker</code> with <code>wslc</code> in the PowerShell build and image-list commands in this module. The Dockerfiles and build contexts are the same; images in the two runtimes are stored separately.</p>
 <h4 id="11-the-status-quo">1.1 The Status Quo<a class="headerlink" href="#11-the-status-quo" title="Permanent link">¶</a></h4>
 <p>Let's focus on our first project, the Backend API. This is an ASP.NET Core application.</p>
@@ -2405,7 +2405,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    2026-11-30
+    2026-12-01
   </span>
 
     
@@ -2485,7 +2485,7 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright © 2023 Microsoft
+      Copyright © 2026 Microsoft
     </div>
   
   
