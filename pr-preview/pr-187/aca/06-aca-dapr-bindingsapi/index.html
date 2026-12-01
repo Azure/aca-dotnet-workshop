@@ -2401,10 +2401,7 @@ into the <code>metaData</code> dictionary.</p>
 </div>
 </div>
 <p>Once the variables are restored on each terminal, execute the following commands:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="10:1"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio"><div class="tabbed-labels"><label for="__tabbed_10_1">.NET 8, 9, or 10</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<div class="tabbed-set tabbed-alternate" data-tabs="11:2"><input checked="checked" id="__tabbed_11_1" name="__tabbed_11" type="radio"><input id="__tabbed_11_2" name="__tabbed_11" type="radio"><div class="tabbed-labels"><label for="__tabbed_11_1">PowerShell</label><label for="__tabbed_11_2">Bash</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="10:2"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio"><input id="__tabbed_10_2" name="__tabbed_10" type="radio"><div class="tabbed-labels"><label for="__tabbed_10_1">PowerShell</label><label for="__tabbed_10_2">Bash</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-shell highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-15-1">1</a></span>
@@ -2452,7 +2449,7 @@ into the <code>metaData</code> dictionary.</p>
 <p class="admonition-title">Note</p>
 <p>An <a href="https://github.com/Azure/aca-dotnet-workshop/issues/168" target="_blank">issue with dapr-scheduler</a> presently exists with Dapr 1.4. However, this should not affect the labs negatively.</p>
 </div>
-<div class="tabbed-set tabbed-alternate" data-tabs="12:2"><input checked="checked" id="__tabbed_12_1" name="__tabbed_12" type="radio"><input id="__tabbed_12_2" name="__tabbed_12" type="radio"><div class="tabbed-labels"><label for="__tabbed_12_1">PowerShell</label><label for="__tabbed_12_2">Bash</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="11:2"><input checked="checked" id="__tabbed_11_1" name="__tabbed_11" type="radio"><input id="__tabbed_11_2" name="__tabbed_11" type="radio"><div class="tabbed-labels"><label for="__tabbed_11_1">PowerShell</label><label for="__tabbed_11_2">Bash</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-shell highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-17-1"> 1</a></span>
@@ -2504,7 +2501,7 @@ into the <code>metaData</code> dictionary.</p>
 <p class="admonition-title">Note</p>
 <p>An <a href="https://github.com/Azure/aca-dotnet-workshop/issues/168" target="_blank">issue with dapr-scheduler</a> presently exists with Dapr 1.4. However, this should not affect the labs negatively.</p>
 </div>
-<div class="tabbed-set tabbed-alternate" data-tabs="13:2"><input checked="checked" id="__tabbed_13_1" name="__tabbed_13" type="radio"><input id="__tabbed_13_2" name="__tabbed_13" type="radio"><div class="tabbed-labels"><label for="__tabbed_13_1">PowerShell</label><label for="__tabbed_13_2">Bash</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="12:2"><input checked="checked" id="__tabbed_12_1" name="__tabbed_12" type="radio"><input id="__tabbed_12_2" name="__tabbed_12" type="radio"><div class="tabbed-labels"><label for="__tabbed_12_1">PowerShell</label><label for="__tabbed_12_2">Bash</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-shell highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-19-1"> 1</a></span>
@@ -2556,9 +2553,6 @@ into the <code>metaData</code> dictionary.</p>
 <p class="admonition-title">Note</p>
 <p>An <a href="https://github.com/Azure/aca-dotnet-workshop/issues/168" target="_blank">issue with dapr-scheduler</a> presently exists with Dapr 1.4. However, this should not affect the labs negatively.</p>
 </div>
-</div>
-</div>
-</div>
 <!-- Run the 3 applications together using Debug and Run button from VS Code. You can read how we configured the 3 apps to run together
 in this [section](../30-appendix/01-run-debug-dapr-app-vscode.md). -->
 
@@ -2589,7 +2583,7 @@ The recommended approach for retrieving these secrets is to reference an existin
 with <a href="https://docs.dapr.io/reference/components-reference/supported-secret-stores/azure-keyvault/" target="_blank">Azure Key Vault secret store</a>.</p>
 <h4 id="31-create-an-azure-key-vault-resource">3.1 Create an Azure Key Vault resource<a class="headerlink" href="#31-create-an-azure-key-vault-resource" title="Permanent link">¶</a></h4>
 <p>Create an Azure Key Vault which will be used to store securely any secret or key used in our application.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="14:2"><input checked="checked" id="__tabbed_14_1" name="__tabbed_14" type="radio"><input id="__tabbed_14_2" name="__tabbed_14" type="radio"><div class="tabbed-labels"><label for="__tabbed_14_1">PowerShell</label><label for="__tabbed_14_2">Bash</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="13:2"><input checked="checked" id="__tabbed_13_1" name="__tabbed_13" type="radio"><input id="__tabbed_13_2" name="__tabbed_13" type="radio"><div class="tabbed-labels"><label for="__tabbed_13_1">PowerShell</label><label for="__tabbed_13_2">Bash</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-shell highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-22-1">1</a></span>
@@ -2632,7 +2626,7 @@ with <a href="https://docs.dapr.io/reference/components-reference/supported-secr
 <h4 id="32-grant-backend-processor-app-a-role-to-read-secrets-from-azure-key-vault">3.2 Grant Backend Processor App a Role To Read Secrets from Azure Key Vault<a class="headerlink" href="#32-grant-backend-processor-app-a-role-to-read-secrets-from-azure-key-vault" title="Permanent link">¶</a></h4>
 <p>In the previous module we have configured the <code>system-assigned</code> identity for the service <code>ACA-Processor Backend</code>. Now we need to assign a role named <code>Key Vault Secrets User</code> to it, so it access and read secrets from Azure Key Vault.</p>
 <p>You can read more about <a href="https://learn.microsoft.com/azure/key-vault/general/rbac-guide?tabs=azure-cli#azure-built-in-roles-for-key-vault-data-plane-operations" target="_blank">Azure built-in roles for Key Vault data plane operations</a>.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="15:2"><input checked="checked" id="__tabbed_15_1" name="__tabbed_15" type="radio"><input id="__tabbed_15_2" name="__tabbed_15" type="radio"><div class="tabbed-labels"><label for="__tabbed_15_1">PowerShell</label><label for="__tabbed_15_2">Bash</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="14:2"><input checked="checked" id="__tabbed_14_1" name="__tabbed_14" type="radio"><input id="__tabbed_14_2" name="__tabbed_14" type="radio"><div class="tabbed-labels"><label for="__tabbed_14_1">PowerShell</label><label for="__tabbed_14_2">Bash</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-shell highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-24-1"> 1</a></span>
@@ -2695,7 +2689,7 @@ with <a href="https://docs.dapr.io/reference/components-reference/supported-secr
 <h4 id="33-create-secrets-in-the-azure-key-vault">3.3 Create Secrets in the Azure Key Vault<a class="headerlink" href="#33-create-secrets-in-the-azure-key-vault" title="Permanent link">¶</a></h4>
 <p>To create a secret in Azure Key Vault you need to have a role which allows you to create secrets. From the Azure CLI we will assign the role <code>Key Vault Secrets Officer</code> to the user signed in to AZ CLI to
 be able to create secrets. To do so use the script below:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="16:2"><input checked="checked" id="__tabbed_16_1" name="__tabbed_16" type="radio"><input id="__tabbed_16_2" name="__tabbed_16" type="radio"><div class="tabbed-labels"><label for="__tabbed_16_1">PowerShell</label><label for="__tabbed_16_2">Bash</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="15:2"><input checked="checked" id="__tabbed_15_1" name="__tabbed_15" type="radio"><input id="__tabbed_15_2" name="__tabbed_15" type="radio"><div class="tabbed-labels"><label for="__tabbed_15_1">PowerShell</label><label for="__tabbed_15_2">Bash</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-shell highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-26-1">1</a></span>
@@ -2732,7 +2726,7 @@ be able to create secrets. To do so use the script below:</p>
 </div>
 </div>
 <p>Now we will create the secrets in the Azure Key Vault using the commands below:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="17:2"><input checked="checked" id="__tabbed_17_1" name="__tabbed_17" type="radio"><input id="__tabbed_17_2" name="__tabbed_17" type="radio"><div class="tabbed-labels"><label for="__tabbed_17_1">PowerShell</label><label for="__tabbed_17_2">Bash</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="16:2"><input checked="checked" id="__tabbed_16_1" name="__tabbed_16" type="radio"><input id="__tabbed_16_2" name="__tabbed_16" type="radio"><div class="tabbed-labels"><label for="__tabbed_16_1">PowerShell</label><label for="__tabbed_16_2">Bash</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-shell highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-28-1">1</a></span>
@@ -2762,7 +2756,7 @@ be able to create secrets. To do so use the script below:</p>
 </div>
 <h4 id="34-create-a-aca-dapr-secrets-store-component-file">3.4 Create a ACA Dapr Secrets Store Component file<a class="headerlink" href="#34-create-a-aca-dapr-secrets-store-component-file" title="Permanent link">¶</a></h4>
 <p>Obtain the name of the Key Vault.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="18:2"><input checked="checked" id="__tabbed_18_1" name="__tabbed_18" type="radio"><input id="__tabbed_18_2" name="__tabbed_18" type="radio"><div class="tabbed-labels"><label for="__tabbed_18_1">PowerShell</label><label for="__tabbed_18_2">Bash</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="17:2"><input checked="checked" id="__tabbed_17_1" name="__tabbed_17" type="radio"><input id="__tabbed_17_2" name="__tabbed_17" type="radio"><div class="tabbed-labels"><label for="__tabbed_17_1">PowerShell</label><label for="__tabbed_17_2">Bash</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-shell highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-30-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1"></a><span class="nv">$KEYVAULT_NAME</span>
@@ -2775,7 +2769,7 @@ be able to create secrets. To do so use the script below:</p>
 </div>
 </div>
 <p>Create a new yaml file under the <strong>aca-components</strong> folder.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="19:1"><input checked="checked" id="__tabbed_19_1" name="__tabbed_19" type="radio"><div class="tabbed-labels"><label for="__tabbed_19_1">containerapps-secretstore-kv.yaml</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="18:1"><input checked="checked" id="__tabbed_18_1" name="__tabbed_18" type="radio"><div class="tabbed-labels"><label for="__tabbed_18_1">containerapps-secretstore-kv.yaml</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-yaml highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-32-1">1</a></span>
@@ -2808,7 +2802,7 @@ to access the Dapr secret store. If we want to allow them to access the secrets 
 </details>
 <h4 id="35-create-input-and-output-binding-component-files-matching-azure-container-apps-specs">3.5 Create Input and Output Binding Component Files Matching Azure Container Apps Specs<a class="headerlink" href="#35-create-input-and-output-binding-component-files-matching-azure-container-apps-specs" title="Permanent link">¶</a></h4>
 <p>Add new files under the <strong>aca-components</strong> use the yaml below:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="20:2"><input checked="checked" id="__tabbed_20_1" name="__tabbed_20" type="radio"><input id="__tabbed_20_2" name="__tabbed_20" type="radio"><div class="tabbed-labels"><label for="__tabbed_20_1">containerapps-bindings-in-storagequeue.yaml</label><label for="__tabbed_20_2">containerapps-bindings-out-blobstorage.yaml</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="19:2"><input checked="checked" id="__tabbed_19_1" name="__tabbed_19" type="radio"><input id="__tabbed_19_2" name="__tabbed_19" type="radio"><div class="tabbed-labels"><label for="__tabbed_19_1">containerapps-bindings-in-storagequeue.yaml</label><label for="__tabbed_19_2">containerapps-bindings-out-blobstorage.yaml</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-yaml highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-33-1"> 1</a></span>
@@ -2904,7 +2898,7 @@ With those changes in place, we are ready to rebuild the backend background proc
 <h4 id="41-build-the-backend-background-processor-image-and-push-it-to-acr">4.1 Build the Backend Background Processor Image and Push it To ACR<a class="headerlink" href="#41-build-the-backend-background-processor-image-and-push-it-to-acr" title="Permanent link">¶</a></h4>
 <p>As we have done previously we need to build and deploy the Backend Background Processor image to ACR, so it is ready to be deployed to ACA.
 Continue using the same PowerShell console and paste the code below (make sure you are under the  <strong>TasksTracker.ContainerApps</strong> directory):</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="21:2"><input checked="checked" id="__tabbed_21_1" name="__tabbed_21" type="radio"><input id="__tabbed_21_2" name="__tabbed_21" type="radio"><div class="tabbed-labels"><label for="__tabbed_21_1">PowerShell</label><label for="__tabbed_21_2">Bash</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="20:2"><input checked="checked" id="__tabbed_20_1" name="__tabbed_20" type="radio"><input id="__tabbed_20_2" name="__tabbed_20" type="radio"><div class="tabbed-labels"><label for="__tabbed_20_1">PowerShell</label><label for="__tabbed_20_2">Bash</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-shell highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-35-1">1</a></span>
@@ -2930,7 +2924,7 @@ Continue using the same PowerShell console and paste the code below (make sure y
 </div>
 <h4 id="42-add-dapr-secret-store-component-to-aca-environment">4.2 Add Dapr Secret Store Component to ACA Environment<a class="headerlink" href="#42-add-dapr-secret-store-component-to-aca-environment" title="Permanent link">¶</a></h4>
 <p>We need to run the command below from the root to create the Dapr secret store component:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="22:2"><input checked="checked" id="__tabbed_22_1" name="__tabbed_22" type="radio"><input id="__tabbed_22_2" name="__tabbed_22" type="radio"><div class="tabbed-labels"><label for="__tabbed_22_1">PowerShell</label><label for="__tabbed_22_2">Bash</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="21:2"><input checked="checked" id="__tabbed_21_1" name="__tabbed_21" type="radio"><input id="__tabbed_21_2" name="__tabbed_21" type="radio"><div class="tabbed-labels"><label for="__tabbed_21_1">PowerShell</label><label for="__tabbed_21_2">Bash</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-shell highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-37-1">1</a></span>
@@ -2960,7 +2954,7 @@ Continue using the same PowerShell console and paste the code below (make sure y
 </div>
 <h4 id="43-add-the-bindings-dapr-components-to-aca-environment">4.3 Add the Bindings Dapr Components to ACA Environment<a class="headerlink" href="#43-add-the-bindings-dapr-components-to-aca-environment" title="Permanent link">¶</a></h4>
 <p>Next, we will add the Dapr bindings components using the component files created.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="23:2"><input checked="checked" id="__tabbed_23_1" name="__tabbed_23" type="radio"><input id="__tabbed_23_2" name="__tabbed_23" type="radio"><div class="tabbed-labels"><label for="__tabbed_23_1">PowerShell</label><label for="__tabbed_23_2">Bash</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="22:2"><input checked="checked" id="__tabbed_22_1" name="__tabbed_22" type="radio"><input id="__tabbed_22_2" name="__tabbed_22" type="radio"><div class="tabbed-labels"><label for="__tabbed_22_1">PowerShell</label><label for="__tabbed_22_2">Bash</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-shell highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-39-1"> 1</a></span>
@@ -3022,7 +3016,7 @@ Continue using the same PowerShell console and paste the code below (make sure y
 </div>
 <h4 id="44-deploy-new-revisions-of-the-backend-background-processor-to-aca">4.4 Deploy new revisions of the Backend Background Processor to ACA<a class="headerlink" href="#44-deploy-new-revisions-of-the-backend-background-processor-to-aca" title="Permanent link">¶</a></h4>
 <p>Update the Azure Container App hosting the Backend Background Processor with a new revision so our code changes are available for end users.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="24:2"><input checked="checked" id="__tabbed_24_1" name="__tabbed_24" type="radio"><input id="__tabbed_24_2" name="__tabbed_24" type="radio"><div class="tabbed-labels"><label for="__tabbed_24_1">PowerShell</label><label for="__tabbed_24_2">Bash</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="23:2"><input checked="checked" id="__tabbed_23_1" name="__tabbed_23" type="radio"><input id="__tabbed_23_2" name="__tabbed_23" type="radio"><div class="tabbed-labels"><label for="__tabbed_23_1">PowerShell</label><label for="__tabbed_23_2">Bash</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-shell highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-41-1">1</a></span>
@@ -3071,7 +3065,7 @@ Continue using the same PowerShell console and paste the code below (make sure y
 <ul>
 <li>From the root folder of your project, execute the script you created in the Prerequisites section to persist a list of all current variables.</li>
 </ul>
-<div class="tabbed-set tabbed-alternate" data-tabs="25:2"><input checked="checked" id="__tabbed_25_1" name="__tabbed_25" type="radio"><input id="__tabbed_25_2" name="__tabbed_25" type="radio"><div class="tabbed-labels"><label for="__tabbed_25_1">PowerShell</label><label for="__tabbed_25_2">Bash</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="24:2"><input checked="checked" id="__tabbed_24_1" name="__tabbed_24" type="radio"><input id="__tabbed_24_2" name="__tabbed_24" type="radio"><div class="tabbed-labels"><label for="__tabbed_24_1">PowerShell</label><label for="__tabbed_24_2">Bash</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Execute the <code>Set-Variables.ps1</code> in the root to update the <code>variables.ps1</code> file with all current variables. The output of the script will inform you how many variables are written out.
@@ -3088,7 +3082,7 @@ Continue using the same PowerShell console and paste the code below (make sure y
 <ul>
 <li>From the root folder of your project, persist a list of all current variables.</li>
 </ul>
-<div class="tabbed-set tabbed-alternate" data-tabs="26:2"><input checked="checked" id="__tabbed_26_1" name="__tabbed_26" type="radio"><input id="__tabbed_26_2" name="__tabbed_26" type="radio"><div class="tabbed-labels"><label for="__tabbed_26_1">PowerShell</label><label for="__tabbed_26_2">Bash</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="25:2"><input checked="checked" id="__tabbed_25_1" name="__tabbed_25" type="radio"><input id="__tabbed_25_2" name="__tabbed_25" type="radio"><div class="tabbed-labels"><label for="__tabbed_25_1">PowerShell</label><label for="__tabbed_25_2">Bash</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-shell highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-46-1">1</a></span>
