@@ -174,6 +174,8 @@ We will be using Azure CLI to deploy the Web API Backend to ACA as shown in the 
 
 - You may be able to use the queried Azure subscription ID or you may need to set it manually depending on your setup.
 
+    <!-- markdownlint-disable MD044 -->
+
     === "PowerShell"
         ```shell
         # Retrieve the currently active Azure subscription ID
@@ -196,6 +198,8 @@ We will be using Azure CLI to deploy the Web API Backend to ACA as shown in the 
 
         echo $AZURE_SUBSCRIPTION_ID
         ```
+
+    <!-- markdownlint-enable MD044 -->
 
 - Execute the variables below in the console to use them across the different modules in the workshop. Some of these variables must be globally unique, which we attempt by using `$RANDOM_STRING`:
 

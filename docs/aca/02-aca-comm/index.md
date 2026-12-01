@@ -188,10 +188,11 @@ By looking at the cshtml content notice that the page is expecting a query strin
         --file "TasksTracker.WebPortal.Frontend.Ui/Dockerfile" .
         ```
 
-
 - Once this step is completed you can verify the results by going to the [Azure portal](https://portal.azure.com){target=_blank} and checking that a new repository named `tasksmanager/tasksmanager-frontend-webapp` has been created and that a new docker image with a `latest` tag has been created.
 
 - Next, we will create and deploy the Web App to ACA using the following command:
+
+    <!-- markdownlint-disable MD044 -->
 
     === "PowerShell"
         ```shell
@@ -239,6 +240,8 @@ By looking at the cshtml content notice that the page is expecting a query strin
         echo "See the frontend web app at this URL:"
         echo "$FRONTEND_UI_BASE_URL"
         ```
+
+    <!-- markdownlint-enable MD044 -->
 
 !!! tip
     Notice how we used the property `env-vars` to set the value of the environment variable named `BackendApiConfig:BaseUrlExternalHttp` which we added in the AppSettings.json file, using the double underscore delimiter for the indented property. You can set multiple environment variables at the same time by using a space between each variable.
