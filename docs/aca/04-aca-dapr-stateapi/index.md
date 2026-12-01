@@ -101,7 +101,7 @@ After you connect to Redis locally, you should see the 3 entries similar to the 
 
 ![dapr-stateapi-redis](../../assets/images/04-aca-dapr-stateapi/dapr-api-redis.jpg)
 
-To get the value of a key, you need to issue a GET request to the endpoint `http://localhost:3500/v1.0/state/statestore/{YourKey}`. This will return the value from the key store.
+To get the value of a key, you need to issue a GET request to the endpoint `http://localhost:3500/v1.0/state/statestore/{YourKey}`. This will return the value from the key store. Redis keys are **case-sensitive**, so `{YourKey}` must match the capitalization used when storing the key. For example, `Book3` and `book3` are different keys.
 For example if you execute the following GET [http://localhost:3500/v1.0/state/statestore/Book3](http://localhost:3500/v1.0/state/statestore/Book3){target=_blank} the results will be the below object:
 
 ```JSON
