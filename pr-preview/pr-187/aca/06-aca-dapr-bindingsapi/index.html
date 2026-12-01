@@ -2404,50 +2404,54 @@ into the <code>metaData</code> dictionary.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="10:2"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio"><input id="__tabbed_10_2" name="__tabbed_10" type="radio"><div class="tabbed-labels"><label for="__tabbed_10_1">PowerShell</label><label for="__tabbed_10_2">Bash</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-shell highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-15-1">1</a></span>
-<span class="normal"><a href="#__codelineno-15-2">2</a></span>
-<span class="normal"><a href="#__codelineno-15-3">3</a></span>
-<span class="normal"><a href="#__codelineno-15-4">4</a></span>
-<span class="normal"><a href="#__codelineno-15-5">5</a></span>
-<span class="normal"><a href="#__codelineno-15-6">6</a></span>
-<span class="normal"><a href="#__codelineno-15-7">7</a></span>
-<span class="normal"><a href="#__codelineno-15-8">8</a></span>
-<span class="normal"><a href="#__codelineno-15-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1"></a><span class="nb">cd</span><span class="w"> </span>~<span class="se">\T</span>asksTracker.ContainerApps<span class="se">\T</span>asksTracker.WebPortal.Frontend.Ui
+<div class="language-shell highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-15-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-15-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-15-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-15-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-15-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-15-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-15-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-15-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-15-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-15-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1"></a><span class="nb">cd</span><span class="w"> </span>~<span class="se">\T</span>asksTracker.ContainerApps<span class="se">\T</span>asksTracker.WebPortal.Frontend.Ui
 </span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2"></a>
 </span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3"></a>dapr<span class="w"> </span>run<span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4"></a>--app-id<span class="w"> </span>tasksmanager-frontend-webapp<span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5"></a>--app-port<span class="w"> </span><span class="nv">$UI_APP_PORT</span><span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6"></a>--dapr-http-port<span class="w"> </span><span class="m">3501</span><span class="w"> </span><span class="sb">`</span>
-</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7"></a>--scheduler-host-address<span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="sb">`</span>
-</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8"></a>--app-ssl<span class="w"> </span><span class="sb">`</span>
-</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9"></a>--<span class="w"> </span>dotnet<span class="w"> </span>run<span class="w"> </span>--launch-profile<span class="w"> </span>https
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7"></a>--app-protocol<span class="w"> </span>https<span class="w"> </span><span class="sb">`</span>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8"></a>--scheduler-host-address<span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="sb">`</span>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9"></a>--resources-path<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">\.dapr\components"</span><span class="w"> </span><span class="sb">`</span>
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10"></a>--<span class="w"> </span>dotnet<span class="w"> </span>run<span class="w"> </span>--launch-profile<span class="w"> </span>https
 </span></code></pre></div></td></tr></tbody></table></div>
 </div>
 <div class="tabbed-block">
-<div class="language-shell highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-16-1">1</a></span>
-<span class="normal"><a href="#__codelineno-16-2">2</a></span>
-<span class="normal"><a href="#__codelineno-16-3">3</a></span>
-<span class="normal"><a href="#__codelineno-16-4">4</a></span>
-<span class="normal"><a href="#__codelineno-16-5">5</a></span>
-<span class="normal"><a href="#__codelineno-16-6">6</a></span>
-<span class="normal"><a href="#__codelineno-16-7">7</a></span>
-<span class="normal"><a href="#__codelineno-16-8">8</a></span>
-<span class="normal"><a href="#__codelineno-16-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1"></a><span class="nb">cd</span><span class="w"> </span><span class="nv">$PROJECT_ROOT</span>/TasksTracker.WebPortal.Frontend.Ui
+<div class="language-shell highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-16-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-16-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-16-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-16-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-16-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-16-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-16-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-16-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-16-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-16-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1"></a><span class="nb">cd</span><span class="w"> </span><span class="nv">$PROJECT_ROOT</span>/TasksTracker.WebPortal.Frontend.Ui
 </span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2"></a>
 </span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3"></a>dapr<span class="w"> </span>run<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4"></a>--app-id<span class="w"> </span>tasksmanager-frontend-webapp<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5"></a>--app-port<span class="w"> </span><span class="nv">$UI_APP_PORT</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6"></a>--dapr-http-port<span class="w"> </span><span class="m">3501</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7"></a>--scheduler-host-address<span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8"></a>--app-ssl<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9"></a>--<span class="w"> </span>dotnet<span class="w"> </span>run<span class="w"> </span>--launch-profile<span class="w"> </span>https
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7"></a>--app-protocol<span class="w"> </span>https<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8"></a>--scheduler-host-address<span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9"></a>--resources-path<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.dapr/components"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10"></a>--<span class="w"> </span>dotnet<span class="w"> </span>run<span class="w"> </span>--launch-profile<span class="w"> </span>https
 </span></code></pre></div></td></tr></tbody></table></div>
 </div>
 </div>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>An <a href="https://github.com/Azure/aca-dotnet-workshop/issues/168" target="_blank">issue with dapr-scheduler</a> presently exists with Dapr 1.4. However, this should not affect the labs negatively.</p>
+<p>The resources path is the default Dapr components directory; adjust it if Dapr was installed elsewhere. These commands disable the Dapr Scheduler, so a "Scheduler disabled" warning is expected. See the <a href="https://github.com/Azure/aca-dotnet-workshop/issues/168" target="_blank">Dapr scheduler issue</a>.</p>
 </div>
 <div class="tabbed-set tabbed-alternate" data-tabs="11:2"><input checked="checked" id="__tabbed_11_1" name="__tabbed_11" type="radio"><input id="__tabbed_11_2" name="__tabbed_11" type="radio"><div class="tabbed-labels"><label for="__tabbed_11_1">PowerShell</label><label for="__tabbed_11_2">Bash</label></div>
 <div class="tabbed-content">
@@ -2467,7 +2471,7 @@ into the <code>metaData</code> dictionary.</p>
 </span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4"></a>--app-id<span class="w"> </span>tasksmanager-backend-api<span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5"></a>--app-port<span class="w"> </span><span class="nv">$API_APP_PORT</span><span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6"></a>--dapr-http-port<span class="w"> </span><span class="m">3500</span><span class="w"> </span><span class="sb">`</span>
-</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7"></a>--app-ssl<span class="w"> </span><span class="sb">`</span>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7"></a>--app-protocol<span class="w"> </span>https<span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8"></a>--scheduler-host-address<span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9"></a>--resources-path<span class="w"> </span><span class="s2">"../components"</span><span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10"></a>--<span class="w"> </span>dotnet<span class="w"> </span>run<span class="w"> </span>--launch-profile<span class="w"> </span>https
@@ -2489,7 +2493,7 @@ into the <code>metaData</code> dictionary.</p>
 </span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4"></a>--app-id<span class="w"> </span>tasksmanager-backend-api<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5"></a>--app-port<span class="w"> </span><span class="nv">$API_APP_PORT</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6"></a>--dapr-http-port<span class="w"> </span><span class="m">3500</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7"></a>--app-ssl<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7"></a>--app-protocol<span class="w"> </span>https<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8"></a>--scheduler-host-address<span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9"></a>--resources-path<span class="w"> </span><span class="s2">"../components"</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10"></a>--<span class="w"> </span>dotnet<span class="w"> </span>run<span class="w"> </span>--launch-profile<span class="w"> </span>https
@@ -2499,7 +2503,7 @@ into the <code>metaData</code> dictionary.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>An <a href="https://github.com/Azure/aca-dotnet-workshop/issues/168" target="_blank">issue with dapr-scheduler</a> presently exists with Dapr 1.4. However, this should not affect the labs negatively.</p>
+<p>These commands disable the Dapr Scheduler, so a "Scheduler disabled" warning is expected. See the <a href="https://github.com/Azure/aca-dotnet-workshop/issues/168" target="_blank">Dapr scheduler issue</a>.</p>
 </div>
 <div class="tabbed-set tabbed-alternate" data-tabs="12:2"><input checked="checked" id="__tabbed_12_1" name="__tabbed_12" type="radio"><input id="__tabbed_12_2" name="__tabbed_12" type="radio"><div class="tabbed-labels"><label for="__tabbed_12_1">PowerShell</label><label for="__tabbed_12_2">Bash</label></div>
 <div class="tabbed-content">
@@ -2520,7 +2524,7 @@ into the <code>metaData</code> dictionary.</p>
 </span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5"></a>--app-port<span class="w"> </span><span class="nv">$BACKEND_SERVICE_APP_PORT</span><span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6"></a>--dapr-http-port<span class="w"> </span><span class="m">3502</span><span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7"></a>--scheduler-host-address<span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="sb">`</span>
-</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8"></a>--app-ssl<span class="w"> </span><span class="sb">`</span>
+</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8"></a>--app-protocol<span class="w"> </span>https<span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9"></a>--resources-path<span class="w"> </span><span class="s2">"../components"</span><span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10"></a>--<span class="w"> </span>dotnet<span class="w"> </span>run<span class="w"> </span>--launch-profile<span class="w"> </span>https
 </span></code></pre></div></td></tr></tbody></table></div>
@@ -2542,7 +2546,7 @@ into the <code>metaData</code> dictionary.</p>
 </span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5"></a>--app-port<span class="w"> </span><span class="nv">$BACKEND_SERVICE_APP_PORT</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6"></a>--dapr-http-port<span class="w"> </span><span class="m">3502</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7"></a>--scheduler-host-address<span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8"></a>--app-ssl<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8"></a>--app-protocol<span class="w"> </span>https<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9"></a>--resources-path<span class="w"> </span><span class="s2">"../components"</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10"></a>--<span class="w"> </span>dotnet<span class="w"> </span>run<span class="w"> </span>--launch-profile<span class="w"> </span>https
 </span></code></pre></div></td></tr></tbody></table></div>
@@ -2551,7 +2555,7 @@ into the <code>metaData</code> dictionary.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>An <a href="https://github.com/Azure/aca-dotnet-workshop/issues/168" target="_blank">issue with dapr-scheduler</a> presently exists with Dapr 1.4. However, this should not affect the labs negatively.</p>
+<p>These commands disable the Dapr Scheduler, so a "Scheduler disabled" warning is expected. See the <a href="https://github.com/Azure/aca-dotnet-workshop/issues/168" target="_blank">Dapr scheduler issue</a>.</p>
 </div>
 <!-- Run the 3 applications together using Debug and Run button from VS Code. You can read how we configured the 3 apps to run together
 in this [section](../30-appendix/01-run-debug-dapr-app-vscode.md). -->

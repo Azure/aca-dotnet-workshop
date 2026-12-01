@@ -2030,7 +2030,7 @@ The publisher/subscriber brokers template component file structure can be found 
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4"></a>--app-id<span class="w"> </span>tasksmanager-backend-api<span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5"></a>--app-port<span class="w"> </span><span class="nv">$API_APP_PORT</span><span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6"></a>--dapr-http-port<span class="w"> </span><span class="m">3500</span><span class="w"> </span><span class="sb">`</span>
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7"></a>--app-ssl<span class="w"> </span><span class="sb">`</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7"></a>--app-protocol<span class="w"> </span>https<span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8"></a>--scheduler-host-address<span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9"></a>--resources-path<span class="w"> </span><span class="s2">"../components"</span><span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10"></a>--<span class="w"> </span>dotnet<span class="w"> </span>run<span class="w"> </span>--launch-profile<span class="w"> </span>https
@@ -2052,7 +2052,7 @@ The publisher/subscriber brokers template component file structure can be found 
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4"></a>--app-id<span class="w"> </span>tasksmanager-backend-api<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5"></a>--app-port<span class="w"> </span><span class="nv">$API_APP_PORT</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6"></a>--dapr-http-port<span class="w"> </span><span class="m">3500</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7"></a>--app-ssl<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7"></a>--app-protocol<span class="w"> </span>https<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8"></a>--scheduler-host-address<span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9"></a>--resources-path<span class="w"> </span><span class="s2">"../components"</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10"></a>--<span class="w"> </span>dotnet<span class="w"> </span>run<span class="w"> </span>--launch-profile<span class="w"> </span>https
@@ -2062,7 +2062,7 @@ The publisher/subscriber brokers template component file structure can be found 
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>An <a href="https://github.com/Azure/aca-dotnet-workshop/issues/168" target="_blank">issue with dapr-scheduler</a> presently exists with Dapr 1.4. However, this should not affect the labs negatively.</p>
+<p>These commands disable the Dapr Scheduler, so a "Scheduler disabled" warning is expected. See the <a href="https://github.com/Azure/aca-dotnet-workshop/issues/168" target="_blank">Dapr scheduler issue</a>.</p>
 </div>
 <p>Let's try to publish a message by sending a <strong>POST</strong> request to <a href="http://localhost:3500/v1.0/publish/taskspubsub/tasksavedtopic">http://localhost:3500/v1.0/publish/taskspubsub/tasksavedtopic</a> with the below request body, don't forget to set the <code>Content-Type</code> header to <code>application/json</code></p>
 <div class="language-json highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1">1</a></span>
@@ -2706,7 +2706,7 @@ When this endpoint is called, it will automatically find all WebAPI action metho
 </span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4"></a>--app-id<span class="w"> </span>tasksmanager-backend-api<span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5"></a>--app-port<span class="w"> </span><span class="nv">$API_APP_PORT</span><span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6"></a>--dapr-http-port<span class="w"> </span><span class="m">3500</span><span class="w"> </span><span class="sb">`</span>
-</span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7"></a>--app-ssl<span class="w"> </span><span class="sb">`</span>
+</span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7"></a>--app-protocol<span class="w"> </span>https<span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-27-8"><a id="__codelineno-27-8" name="__codelineno-27-8"></a>--scheduler-host-address<span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-27-9"><a id="__codelineno-27-9" name="__codelineno-27-9"></a>--resources-path<span class="w"> </span><span class="s2">"../components"</span><span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-27-10"><a id="__codelineno-27-10" name="__codelineno-27-10"></a>--<span class="w"> </span>dotnet<span class="w"> </span>run<span class="w"> </span>--launch-profile<span class="w"> </span>https
@@ -2728,7 +2728,7 @@ When this endpoint is called, it will automatically find all WebAPI action metho
 </span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4"></a>--app-id<span class="w"> </span>tasksmanager-backend-api<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5"></a>--app-port<span class="w"> </span><span class="nv">$API_APP_PORT</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-28-6"><a id="__codelineno-28-6" name="__codelineno-28-6"></a>--dapr-http-port<span class="w"> </span><span class="m">3500</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-28-7"><a id="__codelineno-28-7" name="__codelineno-28-7"></a>--app-ssl<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-28-7"><a id="__codelineno-28-7" name="__codelineno-28-7"></a>--app-protocol<span class="w"> </span>https<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-28-8"><a id="__codelineno-28-8" name="__codelineno-28-8"></a>--scheduler-host-address<span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-28-9"><a id="__codelineno-28-9" name="__codelineno-28-9"></a>--resources-path<span class="w"> </span><span class="s2">"../components"</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-28-10"><a id="__codelineno-28-10" name="__codelineno-28-10"></a>--<span class="w"> </span>dotnet<span class="w"> </span>run<span class="w"> </span>--launch-profile<span class="w"> </span>https
@@ -2738,7 +2738,7 @@ When this endpoint is called, it will automatically find all WebAPI action metho
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>An <a href="https://github.com/Azure/aca-dotnet-workshop/issues/168" target="_blank">issue with dapr-scheduler</a> presently exists with Dapr 1.4. However, this should not affect the labs negatively.</p>
+<p>These commands disable the Dapr Scheduler, so a "Scheduler disabled" warning is expected. See the <a href="https://github.com/Azure/aca-dotnet-workshop/issues/168" target="_blank">Dapr scheduler issue</a>.</p>
 </div>
 <div class="tabbed-set tabbed-alternate" data-tabs="21:2"><input checked="checked" id="__tabbed_21_1" name="__tabbed_21" type="radio"><input id="__tabbed_21_2" name="__tabbed_21" type="radio"><div class="tabbed-labels"><label for="__tabbed_21_1">PowerShell</label><label for="__tabbed_21_2">Bash</label></div>
 <div class="tabbed-content">
@@ -2759,7 +2759,7 @@ When this endpoint is called, it will automatically find all WebAPI action metho
 </span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5"></a>--app-port<span class="w"> </span><span class="nv">$BACKEND_SERVICE_APP_PORT</span><span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-29-6"><a id="__codelineno-29-6" name="__codelineno-29-6"></a>--dapr-http-port<span class="w"> </span><span class="m">3502</span><span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-29-7"><a id="__codelineno-29-7" name="__codelineno-29-7"></a>--scheduler-host-address<span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="sb">`</span>
-</span><span id="__span-29-8"><a id="__codelineno-29-8" name="__codelineno-29-8"></a>--app-ssl<span class="w"> </span><span class="sb">`</span>
+</span><span id="__span-29-8"><a id="__codelineno-29-8" name="__codelineno-29-8"></a>--app-protocol<span class="w"> </span>https<span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-29-9"><a id="__codelineno-29-9" name="__codelineno-29-9"></a>--resources-path<span class="w"> </span><span class="s2">"../components"</span><span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-29-10"><a id="__codelineno-29-10" name="__codelineno-29-10"></a>--<span class="w"> </span>dotnet<span class="w"> </span>run<span class="w"> </span>--launch-profile<span class="w"> </span>https
 </span></code></pre></div></td></tr></tbody></table></div>
@@ -2781,7 +2781,7 @@ When this endpoint is called, it will automatically find all WebAPI action metho
 </span><span id="__span-30-5"><a id="__codelineno-30-5" name="__codelineno-30-5"></a>--app-port<span class="w"> </span><span class="nv">$BACKEND_SERVICE_APP_PORT</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-30-6"><a id="__codelineno-30-6" name="__codelineno-30-6"></a>--dapr-http-port<span class="w"> </span><span class="m">3502</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-30-7"><a id="__codelineno-30-7" name="__codelineno-30-7"></a>--scheduler-host-address<span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-30-8"><a id="__codelineno-30-8" name="__codelineno-30-8"></a>--app-ssl<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-30-8"><a id="__codelineno-30-8" name="__codelineno-30-8"></a>--app-protocol<span class="w"> </span>https<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-30-9"><a id="__codelineno-30-9" name="__codelineno-30-9"></a>--resources-path<span class="w"> </span><span class="s2">"../components"</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-30-10"><a id="__codelineno-30-10" name="__codelineno-30-10"></a>--<span class="w"> </span>dotnet<span class="w"> </span>run<span class="w"> </span>--launch-profile<span class="w"> </span>https
 </span></code></pre></div></td></tr></tbody></table></div>
@@ -2790,7 +2790,7 @@ When this endpoint is called, it will automatically find all WebAPI action metho
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>An <a href="https://github.com/Azure/aca-dotnet-workshop/issues/168" target="_blank">issue with dapr-scheduler</a> presently exists with Dapr 1.4. However, this should not affect the labs negatively.</p>
+<p>These commands disable the Dapr Scheduler, so a "Scheduler disabled" warning is expected. See the <a href="https://github.com/Azure/aca-dotnet-workshop/issues/168" target="_blank">Dapr scheduler issue</a>.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -3948,7 +3948,7 @@ consuming the messages.</p>
 </span><span id="__span-42-4"><a id="__codelineno-42-4" name="__codelineno-42-4"></a>--app-id<span class="w"> </span>tasksmanager-backend-api<span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-42-5"><a id="__codelineno-42-5" name="__codelineno-42-5"></a>--app-port<span class="w"> </span><span class="nv">$API_APP_PORT</span><span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-42-6"><a id="__codelineno-42-6" name="__codelineno-42-6"></a>--dapr-http-port<span class="w"> </span><span class="m">3500</span><span class="w"> </span><span class="sb">`</span>
-</span><span id="__span-42-7"><a id="__codelineno-42-7" name="__codelineno-42-7"></a>--app-ssl<span class="w"> </span><span class="sb">`</span>
+</span><span id="__span-42-7"><a id="__codelineno-42-7" name="__codelineno-42-7"></a>--app-protocol<span class="w"> </span>https<span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-42-8"><a id="__codelineno-42-8" name="__codelineno-42-8"></a>--scheduler-host-address<span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-42-9"><a id="__codelineno-42-9" name="__codelineno-42-9"></a>--resources-path<span class="w"> </span><span class="s2">"../components"</span><span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-42-10"><a id="__codelineno-42-10" name="__codelineno-42-10"></a>--<span class="w"> </span>dotnet<span class="w"> </span>run<span class="w"> </span>--launch-profile<span class="w"> </span>https
@@ -3970,7 +3970,7 @@ consuming the messages.</p>
 </span><span id="__span-43-4"><a id="__codelineno-43-4" name="__codelineno-43-4"></a>--app-id<span class="w"> </span>tasksmanager-backend-api<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-43-5"><a id="__codelineno-43-5" name="__codelineno-43-5"></a>--app-port<span class="w"> </span><span class="nv">$API_APP_PORT</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-43-6"><a id="__codelineno-43-6" name="__codelineno-43-6"></a>--dapr-http-port<span class="w"> </span><span class="m">3500</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-43-7"><a id="__codelineno-43-7" name="__codelineno-43-7"></a>--app-ssl<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-43-7"><a id="__codelineno-43-7" name="__codelineno-43-7"></a>--app-protocol<span class="w"> </span>https<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-43-8"><a id="__codelineno-43-8" name="__codelineno-43-8"></a>--scheduler-host-address<span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-43-9"><a id="__codelineno-43-9" name="__codelineno-43-9"></a>--resources-path<span class="w"> </span><span class="s2">"../components"</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-43-10"><a id="__codelineno-43-10" name="__codelineno-43-10"></a>--<span class="w"> </span>dotnet<span class="w"> </span>run<span class="w"> </span>--launch-profile<span class="w"> </span>https
@@ -3980,7 +3980,7 @@ consuming the messages.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>An <a href="https://github.com/Azure/aca-dotnet-workshop/issues/168" target="_blank">issue with dapr-scheduler</a> presently exists with Dapr 1.4. However, this should not affect the labs negatively.</p>
+<p>These commands disable the Dapr Scheduler, so a "Scheduler disabled" warning is expected. See the <a href="https://github.com/Azure/aca-dotnet-workshop/issues/168" target="_blank">Dapr scheduler issue</a>.</p>
 </div>
 <div class="tabbed-set tabbed-alternate" data-tabs="27:2"><input checked="checked" id="__tabbed_27_1" name="__tabbed_27" type="radio"><input id="__tabbed_27_2" name="__tabbed_27" type="radio"><div class="tabbed-labels"><label for="__tabbed_27_1">PowerShell</label><label for="__tabbed_27_2">Bash</label></div>
 <div class="tabbed-content">
@@ -4001,7 +4001,7 @@ consuming the messages.</p>
 </span><span id="__span-44-5"><a id="__codelineno-44-5" name="__codelineno-44-5"></a>--app-port<span class="w"> </span><span class="nv">$BACKEND_SERVICE_APP_PORT</span><span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-44-6"><a id="__codelineno-44-6" name="__codelineno-44-6"></a>--dapr-http-port<span class="w"> </span><span class="m">3502</span><span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-44-7"><a id="__codelineno-44-7" name="__codelineno-44-7"></a>--scheduler-host-address<span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="sb">`</span>
-</span><span id="__span-44-8"><a id="__codelineno-44-8" name="__codelineno-44-8"></a>--app-ssl<span class="w"> </span><span class="sb">`</span>
+</span><span id="__span-44-8"><a id="__codelineno-44-8" name="__codelineno-44-8"></a>--app-protocol<span class="w"> </span>https<span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-44-9"><a id="__codelineno-44-9" name="__codelineno-44-9"></a>--resources-path<span class="w"> </span><span class="s2">"../components"</span><span class="w"> </span><span class="sb">`</span>
 </span><span id="__span-44-10"><a id="__codelineno-44-10" name="__codelineno-44-10"></a>--<span class="w"> </span>dotnet<span class="w"> </span>run<span class="w"> </span>--launch-profile<span class="w"> </span>https
 </span></code></pre></div></td></tr></tbody></table></div>
@@ -4023,7 +4023,7 @@ consuming the messages.</p>
 </span><span id="__span-45-5"><a id="__codelineno-45-5" name="__codelineno-45-5"></a>--app-port<span class="w"> </span><span class="nv">$BACKEND_SERVICE_APP_PORT</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-45-6"><a id="__codelineno-45-6" name="__codelineno-45-6"></a>--dapr-http-port<span class="w"> </span><span class="m">3502</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-45-7"><a id="__codelineno-45-7" name="__codelineno-45-7"></a>--scheduler-host-address<span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-45-8"><a id="__codelineno-45-8" name="__codelineno-45-8"></a>--app-ssl<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-45-8"><a id="__codelineno-45-8" name="__codelineno-45-8"></a>--app-protocol<span class="w"> </span>https<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-45-9"><a id="__codelineno-45-9" name="__codelineno-45-9"></a>--resources-path<span class="w"> </span><span class="s2">"../components"</span><span class="w"> </span><span class="se">\</span>
 </span><span id="__span-45-10"><a id="__codelineno-45-10" name="__codelineno-45-10"></a>--<span class="w"> </span>dotnet<span class="w"> </span>run<span class="w"> </span>--launch-profile<span class="w"> </span>https
 </span></code></pre></div></td></tr></tbody></table></div>
@@ -4032,7 +4032,7 @@ consuming the messages.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>An <a href="https://github.com/Azure/aca-dotnet-workshop/issues/168" target="_blank">issue with dapr-scheduler</a> presently exists with Dapr 1.4. However, this should not affect the labs negatively.</p>
+<p>These commands disable the Dapr Scheduler, so a "Scheduler disabled" warning is expected. See the <a href="https://github.com/Azure/aca-dotnet-workshop/issues/168" target="_blank">Dapr scheduler issue</a>.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
