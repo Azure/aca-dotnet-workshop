@@ -2570,6 +2570,8 @@ Instead, we will focus on wiring the Azure Cosmos DB as the store for our tasks.
 <p>Now we will create an Azure Cosmos DB account, Database, and a new container that will store our tasks.
 You can use the PowerShell script below to create the Cosmos DB resources on the same resource group we used in the previous module.
 You need to set the variable name of the <code>$COSMOS_DB_ACCOUNT</code> to a unique name as it needs to be unique globally. Remember to replace the placeholders with your own values:</p>
+<!-- markdownlint-disable MD044 -->
+
 <div class="tabbed-set tabbed-alternate" data-tabs="14:2"><input checked="checked" id="__tabbed_14_1" name="__tabbed_14" type="radio"><input id="__tabbed_14_2" name="__tabbed_14" type="radio"><div class="tabbed-labels"><label for="__tabbed_14_1">PowerShell</label><label for="__tabbed_14_2">Bash</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2768,12 +2770,16 @@ You need to set the variable name of the <code>$COSMOS_DB_ACCOUNT</code> to a un
 </div>
 </div>
 </div>
+<!-- markdownlint-enable MD044 -->
+
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The <code>primaryMasterKey</code> connection string is only needed for our local testing on the development machine, we'll be using a different approach (<strong>Managed Identities</strong>) when deploying Dapr component to Azure Container Apps Environment. For this workshop, we are allowing local authentication with the <code>az resource update</code> command above, but this should not be done for production workloads.</p>
 </div>
 <p>Once the scripts execution is completed, we need to get the <code>primaryMasterKey</code> of the Cosmos DB account next. You can do this using the PowerShell script below.
 Copy the value of <code>primaryMasterKey</code> as we will use it in the next step.</p>
+<!-- markdownlint-disable MD044 -->
+
 <div class="tabbed-set tabbed-alternate" data-tabs="15:2"><input checked="checked" id="__tabbed_15_1" name="__tabbed_15" type="radio"><input id="__tabbed_15_2" name="__tabbed_15" type="radio"><div class="tabbed-labels"><label for="__tabbed_15_1">PowerShell</label><label for="__tabbed_15_2">Bash</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2818,6 +2824,8 @@ Copy the value of <code>primaryMasterKey</code> as we will use it in the next st
 </div>
 </div>
 </div>
+<!-- markdownlint-enable MD044 -->
+
 <h4 id="32-create-a-component-file-for-state-store-management">3.2. Create a Component File for State Store Management<a class="headerlink" href="#32-create-a-component-file-for-state-store-management" title="Permanent link">¶</a></h4>
 <p>Dapr uses a modular design where functionality is delivered as a component. Each component has an interface definition.
 All the components are pluggable so that you can swap out one component with the same interface for another.</p>

@@ -4322,7 +4322,7 @@ header to <code>application/json</code></p>
 </span></code></pre></div></td></tr></tbody></table></div>
 <h4 id="52-grant-backend-processor-app-the-azure-service-bus-data-receiver-role">5.2 Grant Backend Processor App the Azure Service Bus Data Receiver Role<a class="headerlink" href="#52-grant-backend-processor-app-the-azure-service-bus-data-receiver-role" title="Permanent link">¶</a></h4>
 <p>We will be using a <code>system-assigned</code> managed identity with a role assignments to grant our Backend Processor App the <code>Azure Service Bus Data Receiver</code> role which will allow it to receive messages from Service Bus queues and subscriptions.</p>
-<p>You can read more about <code>Azure built-in roles for Azure Service Bus</code> <a href="https://learn.microsoft.com/azure/service-bus-messaging/service-bus-managed-service-identity#azure-built-in-roles-for-azure-service-bus" target="_blank">here</a>.</p>
+<p>Read more about <a href="https://learn.microsoft.com/azure/service-bus-messaging/service-bus-managed-service-identity#azure-built-in-roles-for-azure-service-bus" target="_blank">Azure built-in roles for Azure Service Bus</a>.</p>
 <p>Run the command below to associate the <code>system-assigned</code> identity with the access-control role <code>Azure Service Bus Data Receiver</code>:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="33:2"><input checked="checked" id="__tabbed_33_1" name="__tabbed_33" type="radio"><input id="__tabbed_33_2" name="__tabbed_33" type="radio"><div class="tabbed-labels"><label for="__tabbed_33_1">PowerShell</label><label for="__tabbed_33_2">Bash</label></div>
 <div class="tabbed-content">
