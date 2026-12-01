@@ -76,21 +76,30 @@ You are now ready to run the applications locally using the Dapr sidecar in a se
     export FRONTEND_UI_BASE_URL_LOCAL="https://localhost:$UI_APP_PORT"
     ```
 
---8<-- "snippets/update-variables.md::1"
+- From the project root, run the following command in this terminal to save both ports and the local UI URL before starting Dapr or opening another terminal:
+
+=== "PowerShell"
+    ```shell
+    .\Set-Variables.ps1
+    ```
+=== "Bash"
+    ```shell
+    ./set_variables.sh
+    ```
 
 #### 2.2 Test `{{ apps.backend }}` Locally
 
-=== ".NET 8, 9, or 10"
-
-    --8<-- "snippets/dapr-run-backend-api.md:basic"
+--8<-- "snippets/dapr-run-backend-api.md:basic"
 
 ??? tip "Want to learn more about Dapr run command above?"
     When using Dapr run command you are running a Dapr process as a sidecar next to the Web API application. The properties you have configured are as follows:
 
       - app-id: The unique identifier of the application. Used for service discovery, state encapsulation, and the pub/sub consumer identifier.
-      - app-port: This parameter tells Dapr which port your application is listening on. You can get the app port from `Properties->launchSettings.json` file in the Web API Project as shown in the image above. Make sure you use the https port listed within the `Properties->launchSettings.json` as we are using the --app-ssl when running the Dapr cli locally. Don't use the port inside the DockerFile. The DockerFile port will come in handy when you deploy to ACA at which point the application would be running inside a container.
+      - app-port: This parameter tells Dapr which port your application is listening on. Use the HTTPS port from `Properties->launchSettings.json` in the Web API project, because the command uses `--app-protocol https`. Don't use the port inside the Dockerfile; that port is used when the application runs in a container.
       - dapr-http-port: The HTTP port for Dapr to listen on.
-      - app-ssl: Sets the URI scheme of the app to https and attempts an SSL connection.
+      - app-protocol: Tells Dapr to use HTTPS when invoking the application.
+      - resources-path: The directory containing Dapr components. The command uses the default directory created during Dapr setup.
+      - scheduler-host-address: An empty value disables the Dapr Scheduler for this local run.
 
     For a full list of properties, you can check this [link.](https://docs.dapr.io/reference/cli/dapr-run/)
 
@@ -173,12 +182,20 @@ You are now ready to run the applications locally using the Dapr sidecar in a se
             --8<-- "docs/aca/03-aca-dapr-integration/Program-dotnet8.cs"
             ```
 
-    === ".NET 9 and 10"
+    === ".NET 9"
 
         === "Program.cs"
 
             ```csharp hl_lines="6"
             --8<-- "docs/aca/03-aca-dapr-integration/Program-dotnet9.cs"
+            ```
+
+    === ".NET 10"
+
+        === "Program.cs"
+
+            ```csharp hl_lines="6"
+            --8<-- "docs/aca/03-aca-dapr-integration/Program-dotnet10.cs"
             ```
 
 - Now, we will inject the DaprClient into the `.cshtml` pages to use the method `InvokeMethodAsync` (second approach). Update files under folder **Pages\Tasks** and use the code below for different files.
@@ -216,7 +233,7 @@ We are ready now to verify the changes on the Frontend Web App and test locally.
 
 - Open another terminal inside VS Code, so that we can run the two commands shown below (ensure that you are on the right project directory when running each command).
 
-- In the second terminal, run the variables script to load session variables:
+- In the second terminal, from the project root, run the saved variables script to load session variables:
 
 === "PowerShell"
     ```shell
@@ -238,13 +255,13 @@ We are ready now to verify the changes on the Frontend Web App and test locally.
     echo $FRONTEND_UI_BASE_URL_LOCAL
     ```
 
+The output should look like `https://localhost:7000`, using your frontend HTTPS port. If no URL appears, return to the first terminal (stop Dapr if needed), return to the project root, and repeat section 2.1 to save the variables. Then rerun the restore command above in the second terminal.
+
 - In each of the two terminals previously opened, run the frontend UI and backend API respectively.
 
-    === ".NET 8, 9, or 10"
+    --8<-- "snippets/dapr-run-frontend-webapp.md:basic"
 
-        --8<-- "snippets/dapr-run-frontend-webapp.md:basic"
-
-        --8<-- "snippets/dapr-run-backend-api.md:basic"
+    --8<-- "snippets/dapr-run-backend-api.md:basic"
 
     Notice how we assigned the Dapr App Id "tasksmanager-frontend-webapp" to the Frontend WebApp.
 

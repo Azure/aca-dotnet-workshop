@@ -51,9 +51,7 @@ However, we want to have more control and provide our own component file, so let
 
 To try out the Pub/Sub API, run the Backend API from VS Code by running the below command or using the Run and Debug tasks we have created in the [appendix](../30-appendix/01-run-debug-dapr-app-vscode.md).
 
-=== ".NET 8, 9, or 10"
-
-    --8<-- "snippets/dapr-run-backend-api.md:dapr-components"
+--8<-- "snippets/dapr-run-backend-api.md:dapr-components"
 
 Let's try to publish a message by sending a **POST** request to [http://localhost:3500/v1.0/publish/taskspubsub/tasksavedtopic](http://localhost:3500/v1.0/publish/taskspubsub/tasksavedtopic) with the below request body, don't forget to set the `Content-Type` header to `application/json`
 
@@ -211,12 +209,20 @@ Update below file in **TasksTracker.Processor.Backend.Svc** project.
         --8<-- "docs/aca/05-aca-dapr-pubsubapi/Program-dotnet8.cs"
         ```
 
-=== ".NET 9 and 10"
+=== ".NET 9"
 
     === "Program.cs"
 
         ```csharp hl_lines="5 22 26"
         --8<-- "docs/aca/05-aca-dapr-pubsubapi/Program-dotnet9.cs"
+        ```
+
+=== ".NET 10"
+
+    === "Program.cs"
+
+        ```csharp hl_lines="5 22 26"
+        --8<-- "docs/aca/05-aca-dapr-pubsubapi/Program-dotnet10.cs"
         ```
 
 - Let's verify that the Dapr dependency is restored properly and that the project compiles. From VS Code Terminal tab, open a new developer command prompt or PowerShell terminal and navigate to the parent directory which hosts the `.csproj` project folder and build the project.
@@ -265,10 +271,9 @@ We then update the variables using the below commands in the two open separate c
 
 Now let's run the projects directly with the `dapr` command.
 
-=== ".NET 8, 9, or 10"
+--8<-- "snippets/dapr-run-backend-api.md:dapr-components"
 
-    --8<-- "snippets/dapr-run-backend-api.md:dapr-components"
-    --8<-- "snippets/dapr-run-backend-service.md:dapr-components"
+--8<-- "snippets/dapr-run-backend-service.md:dapr-components"
 
 !!! note
     Notice that we gave the new Backend background service a Dapr App Id with the name `tasksmanager-backend-processor` and a Dapr HTTP port with the value `3502`.
@@ -451,10 +456,9 @@ With all those bits in place, we are ready to run the publisher service `Backend
 !!! note
     Ensure you are on the right root folder of each respective project.
 
-=== ".NET 8, 9, or 10"
+--8<-- "snippets/dapr-run-backend-api.md:dapr-components"
 
-    --8<-- "snippets/dapr-run-backend-api.md:dapr-components"
-    --8<-- "snippets/dapr-run-backend-service.md:dapr-components"
+--8<-- "snippets/dapr-run-backend-service.md:dapr-components"
 
 !!! note
     We gave the new Backend background service a Dapr App Id with the name `tasksmanager-backend-processor` and a Dapr HTTP port with the value **3502**.

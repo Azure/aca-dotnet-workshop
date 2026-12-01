@@ -92,11 +92,18 @@ By looking at the cshtml content notice that the page is expecting a query strin
         --8<-- "docs/aca/02-aca-comm/Program-dotnet8.cs"
         ```
 
-    === ".NET 9 and 10"
+    === ".NET 9"
 
         === "Program.cs"
         ```csharp hl_lines="6-15"
         --8<-- "docs/aca/02-aca-comm/Program-dotnet9.cs"
+        ```
+
+    === ".NET 10"
+
+        === "Program.cs"
+        ```csharp hl_lines="6-15"
+        --8<-- "docs/aca/02-aca-comm/Program-dotnet10.cs"
         ```
 
 - Next, add the `BackendApiConfig:BaseUrlExternalHttp` setting to the frontend's `appsettings.json` file. This is the base URL of the backend API deployed to ACA in the previous module. Later in the workshop, we will set it as an environment variable when deploying to ACA. Retrieve the URL using the command for your shell:

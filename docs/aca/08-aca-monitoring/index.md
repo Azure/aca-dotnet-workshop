@@ -174,7 +174,7 @@ Next, we need to register this `AppInsightsTelemetryInitializer` class in **Prog
             --8<-- "docs/aca/08-aca-monitoring/Program-Frontend.UI-dotnet8.cs"
             ```
 
-=== ".NET 9 and 10"
+=== ".NET 9"
 
     === "Backend.Api"
 
@@ -198,6 +198,32 @@ Next, we need to register this `AppInsightsTelemetryInitializer` class in **Prog
 
             ```csharp hl_lines="1 6-9"
             --8<-- "docs/aca/08-aca-monitoring/Program-Frontend.UI-dotnet9.cs"
+            ```
+
+=== ".NET 10"
+
+    === "Backend.Api"
+
+        === "Program.cs"
+
+            ```csharp hl_lines="1 8-11"
+            --8<-- "docs/aca/08-aca-monitoring/Program-Backend.API-dotnet10.cs"
+            ```
+
+    === "Backend.Svc"
+
+        === "Program.cs"
+
+            ```csharp hl_lines="1 7-10"
+            --8<-- "docs/aca/08-aca-monitoring/Program-Backend.Svc-dotnet10.cs"
+            ```
+
+    === "Frontend.Ui"
+
+        === "Program.cs"
+
+            ```csharp hl_lines="1 6-9"
+            --8<-- "docs/aca/08-aca-monitoring/Program-Frontend.UI-dotnet10.cs"
             ```
 
 #### 2.3 Set the Application Insights Instrumentation Key

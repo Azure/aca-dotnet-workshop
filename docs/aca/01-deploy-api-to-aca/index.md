@@ -60,11 +60,9 @@ In this module, we will accomplish three objectives:
 
         APIs can be created via the traditional, expanded controller-based structure with _Controllers_ and _Models_ folders, etc. or via the newer minimal APIs approach where controller actions are written inside _Program.cs_. The latter approach is preferential in a microservices project where the endpoints are overseeable and may easily be represented by a more compact view. As our workshop takes advantage of microservices, the use case for minimal APIs is given. However, in order to make the workshop a bit more demonstrable, we will - for now - stick with controller-based APIs.
 
-    === ".NET 8, 9, or 10"
-
-        ```shell
-        dotnet new webapi --use-controllers -o TasksTracker.TasksManager.Backend.Api
-        ```
+    ```shell
+    dotnet new webapi --use-controllers -o TasksTracker.TasksManager.Backend.Api
+    ```
 
 - Delete the boilerplate `WeatherForecast.cs` and `Controllers\WeatherForecastController.cs` files from the new `TasksTracker.TasksManager.Backend.Api` project folder.
 
@@ -100,11 +98,18 @@ In this module, we will accomplish three objectives:
         --8<-- "docs/aca/01-deploy-api-to-aca/Program-dotnet8.cs"
         ```
 
-    === ".NET 9 and 10"
+    === ".NET 9"
 
         === "Program.cs"
         ```csharp hl_lines="1 7"
         --8<-- "docs/aca/01-deploy-api-to-aca/Program-dotnet9.cs"
+        ```
+
+    === ".NET 10"
+
+        === "Program.cs"
+        ```csharp hl_lines="1 7"
+        --8<-- "docs/aca/01-deploy-api-to-aca/Program-dotnet10.cs"
         ```
 
 - Inside the **Controllers** folder create a new controller with the below filename. We need to create API endpoints to manage tasks.
