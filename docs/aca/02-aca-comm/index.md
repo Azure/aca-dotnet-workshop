@@ -99,20 +99,31 @@ By looking at the cshtml content notice that the page is expecting a query strin
         --8<-- "docs/aca/02-aca-comm/Program-dotnet9.cs"
         ```
 
-- Next, we will add a new environment variable named `BackendApiConfig:BaseUrlExternalHttp` into `appsettings.json` file. This variable will contain the Base URL for the backend API deployed in the previous module to ACA. Later on in the workshop, we will see how we can set the environment variable once we deploy it to ACA. Use the output from this script as the `BaseUrlExternalHttp` value.
+    === ".NET 10"
 
-=== "PowerShell"
-    ```shell
-    $BACKEND_API_EXTERNAL_BASE_URL
-    ```
-=== "Bash"
-    ```shell
-    echo $BACKEND_API_EXTERNAL_BASE_URL
-    ```
-    
-    === "appsettings.json"
+        === "Program.cs"
+        ```csharp hl_lines="6-15"
+        --8<-- "docs/aca/02-aca-comm/Program-dotnet10.cs"
+        ```
+
+- Next, add the `BackendApiConfig:BaseUrlExternalHttp` setting to the frontend's `appsettings.json` file. This is the base URL of the backend API deployed to ACA in the previous module. Later in the workshop, we will set it as an environment variable when deploying to ACA. Retrieve the URL using the command for your shell:
+
+    === "PowerShell"
+
+        ```shell
+        $BACKEND_API_EXTERNAL_BASE_URL
+        ```
+
+    === "Bash"
+
+        ```shell
+        echo $BACKEND_API_EXTERNAL_BASE_URL
+        ```
+
+    Update `appsettings.json` as shown, replacing `<BACKEND_API_EXTERNAL_BASE_URL>` with the command output and keeping the trailing `/`:
+
     ```json
-        --8<-- "docs/aca/02-aca-comm/appsettings.json"
+    --8<-- "docs/aca/02-aca-comm/appsettings.json"
     ```
 
 - Lastly, we will update the web app landing page `Index.html` and `Index.cshtml.cs` inside **Pages** folder to capture the email of the tasks owner user and assign this email to a cookie named `TasksCreatedByCookie`.

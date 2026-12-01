@@ -33,9 +33,7 @@ Dapr's state management API allows you to save, read, and query key/value pairs 
 
 To try out the State Management APIs, run the Backend API from VS Code by running the following command.
 
-=== ".NET 8 or above"
-
-    --8<-- "snippets/dapr-run-backend-api.md:basic"
+--8<-- "snippets/dapr-run-backend-api.md:basic"
 
 Now from any rest client, invoke the below **POST** request to the endpoint: [http://localhost:3500/v1.0/state/statestore](http://localhost:3500/v1.0/state/statestore){target=_blank}
 
@@ -103,7 +101,7 @@ After you connect to Redis locally, you should see the 3 entries similar to the 
 
 ![dapr-stateapi-redis](../../assets/images/04-aca-dapr-stateapi/dapr-api-redis.jpg)
 
-To get the value of a key, you need to issue a GET request to the endpoint `http://localhost:3500/v1.0/state/statestore/{YourKey}`. This will return the value from the key store.
+To get the value of a key, you need to issue a GET request to the endpoint `http://localhost:3500/v1.0/state/statestore/{YourKey}`. This will return the value from the key store. Redis keys are **case-sensitive**, so `{YourKey}` must match the capitalization used when storing the key. For example, `Book3` and `book3` are different keys.
 For example if you execute the following GET [http://localhost:3500/v1.0/state/statestore/Book3](http://localhost:3500/v1.0/state/statestore/Book3){target=_blank} the results will be the below object:
 
 ```JSON
@@ -141,6 +139,14 @@ Similar to what we have done in the Frontend Web App, we need to use Dapr Client
 
         ```xml hl_lines="10"
         --8<-- "docs/aca/04-aca-dapr-stateapi/Backend.Api-dotnet9.csproj"
+        ```
+
+=== ".NET 10"
+
+    === "TasksTracker.TasksManager.Backend.Api.csproj"
+
+        ```xml hl_lines="10"
+        --8<-- "docs/aca/04-aca-dapr-stateapi/Backend.Api-dotnet10.csproj"
         ```
 
 #### 2.2 Create a New Concrete Implementation to Manage Tasks Persistence
@@ -184,6 +190,14 @@ Now we need to register the new service named `TasksStoreManager` and `DaprClien
 
         ```csharp hl_lines="7-9"
         --8<-- "docs/aca/04-aca-dapr-stateapi/Program-dotnet9.cs"
+        ```
+
+=== ".NET 10"
+
+    === "Program.cs"
+
+        ```csharp hl_lines="7-9"
+        --8<-- "docs/aca/04-aca-dapr-stateapi/Program-dotnet10.cs"
         ```
 
 - Let's verify that the Dapr dependency is restored properly and that the project compiles. From VS Code Terminal tab, open developer command prompt or PowerShell terminal and navigate to the parent directory which hosts the `.csproj` project folder and build the project.
@@ -391,18 +405,14 @@ This will instruct dapr to load the local projects components located at **./com
 
 If you have been using the dapr cli commands instead of the aforementioned debugging then you will need to execute the backend api with the resources-path property as follows.
 
-=== ".NET 8 or above"
-
-    --8<-- "snippets/dapr-run-backend-api.md:dapr-components"
+--8<-- "snippets/dapr-run-backend-api.md:dapr-components"
 
 !!! note "Deprecation Warning"
     components-path is being deprecated in favor of --resources-path. At the time of producing this workshop the --resources-path was not supported yet by the VS code extension. Hence, you will notice the use of the property "componentsPath": "./components" in the tasks.json file. Check the extension documentation in case that has changed.
 
 Run the local frontend UI in the other terminal again:
 
-=== ".NET 8 or above"
-
-    --8<-- "snippets/dapr-run-frontend-webapp.md:basic"
+--8<-- "snippets/dapr-run-frontend-webapp.md:basic"
 
 After creating a new record you can navigate to the Data explorer on the [Azure portal](https://portal.azure.com){target=_blank} for the Azure Cosmos DB account. It should look like the image below:
 

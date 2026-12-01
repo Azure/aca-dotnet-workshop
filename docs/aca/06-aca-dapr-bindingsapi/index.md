@@ -249,11 +249,11 @@ Now we are ready to give it an end-to-end test on our dev machines. To do so, fi
 
 Once the variables are restored on each terminal, execute the following commands:
 
-=== ".NET 8 or above"
+--8<-- "snippets/dapr-run-frontend-webapp.md:basic"
 
-    --8<-- "snippets/dapr-run-frontend-webapp.md:basic"
-    --8<-- "snippets/dapr-run-backend-api.md:dapr-components"
-    --8<-- "snippets/dapr-run-backend-service.md:dapr-components"
+--8<-- "snippets/dapr-run-backend-api.md:dapr-components"
+
+--8<-- "snippets/dapr-run-backend-service.md:dapr-components"
 
 <!-- Run the 3 applications together using Debug and Run button from VS Code. You can read how we configured the 3 apps to run together
 in this [section](../30-appendix/01-run-debug-dapr-app-vscode.md). -->

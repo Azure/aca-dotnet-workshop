@@ -47,17 +47,22 @@ In this module, we will accomplish three objectives:
         --8<-- "docs/aca/01-deploy-api-to-aca/global-dotnet9.json"
         ```
 
+    === ".NET 10"
+
+        === "global.json"
+        ```json hl_lines="3"
+        --8<-- "docs/aca/01-deploy-api-to-aca/global-dotnet10.json"
+        ```
+
 - Now we can initialize the backend API project. This will create and ASP.NET Web API project scaffolded with a single controller.
 
     !!! note "Controller-Based vs. Minimal APIs"
 
         APIs can be created via the traditional, expanded controller-based structure with _Controllers_ and _Models_ folders, etc. or via the newer minimal APIs approach where controller actions are written inside _Program.cs_. The latter approach is preferential in a microservices project where the endpoints are overseeable and may easily be represented by a more compact view. As our workshop takes advantage of microservices, the use case for minimal APIs is given. However, in order to make the workshop a bit more demonstrable, we will - for now - stick with controller-based APIs.
 
-    === ".NET 8 or above"
-
-        ```shell
-        dotnet new webapi --use-controllers -o TasksTracker.TasksManager.Backend.Api
-        ```
+    ```shell
+    dotnet new webapi --use-controllers -o TasksTracker.TasksManager.Backend.Api
+    ```
 
 - Delete the boilerplate `WeatherForecast.cs` and `Controllers\WeatherForecastController.cs` files from the new `TasksTracker.TasksManager.Backend.Api` project folder.
 
@@ -98,6 +103,13 @@ In this module, we will accomplish three objectives:
         === "Program.cs"
         ```csharp hl_lines="1 7"
         --8<-- "docs/aca/01-deploy-api-to-aca/Program-dotnet9.cs"
+        ```
+
+    === ".NET 10"
+
+        === "Program.cs"
+        ```csharp hl_lines="1 7"
+        --8<-- "docs/aca/01-deploy-api-to-aca/Program-dotnet10.cs"
         ```
 
 - Inside the **Controllers** folder create a new controller with the below filename. We need to create API endpoints to manage tasks.
@@ -517,7 +529,7 @@ We will be using Azure CLI to deploy the Web API Backend to ACA as shown in the 
 
 ??? tip "Want to learn what the above command does?"
     - Ingress param is set to `external` which means that this container app (Web API) project will be accessible from the public internet. When Ingress is set to `Internal` or `External` it will be assigned a fully qualified domain name (FQDN). Important notes about IP addresses and domain names can be found [here](https://learn.microsoft.com/azure/container-apps/ingress?tabs=bash#ip-addresses-and-domain-names){target=_blank}.
-    - The target port param is set to 80, this is the port our Web API container listens to for incoming requests.
+    - The target port must match the application port in the Dockerfile (8080 for the workshop's .NET 8, 9, and 10 containers).
     - We didn't specify the ACR registry username and password, `az containerapp create` command was able to look up ACR username and password and add them as a secret under the created Azure container app for future container updates.
     - The minimum and the maximum number of replicas are set. More about this when we cover Autoscaling in later modules. For the time being, only a single instance of this container app will be provisioned as Auto scale is not configured.
     - We set the size of the Container App. The total amount of CPUs and memory requested for the container app must add up to certain combinations, for full details check the link [here](https://docs.microsoft.com/azure/container-apps/containers#configuration){target=_blank}.

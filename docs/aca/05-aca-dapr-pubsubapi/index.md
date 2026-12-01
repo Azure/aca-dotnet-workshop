@@ -51,9 +51,7 @@ However, we want to have more control and provide our own component file, so let
 
 To try out the Pub/Sub API, run the Backend API from VS Code by running the below command or using the Run and Debug tasks we have created in the [appendix](../30-appendix/01-run-debug-dapr-app-vscode.md).
 
-=== ".NET 8 or above"
-
-    --8<-- "snippets/dapr-run-backend-api.md:dapr-components"
+--8<-- "snippets/dapr-run-backend-api.md:dapr-components"
 
 Let's try to publish a message by sending a **POST** request to [http://localhost:3500/v1.0/publish/taskspubsub/tasksavedtopic](http://localhost:3500/v1.0/publish/taskspubsub/tasksavedtopic) with the below request body, don't forget to set the `Content-Type` header to `application/json`
 
@@ -145,6 +143,14 @@ Now we will install Dapr SDK to be able to subscribe to the service broker topic
         --8<-- "docs/aca/05-aca-dapr-pubsubapi/Backend.Svc-dotnet9.csproj"
         ```
 
+=== ".NET 10"
+
+    === "TasksTracker.Processor.Backend.Svc.csproj"
+
+        ```xml hl_lines="10"
+        --8<-- "docs/aca/05-aca-dapr-pubsubapi/Backend.Svc-dotnet10.csproj"
+        ```
+
 #### 2.4 Create an API Endpoint for the Consumer to Subscribe to the Topic
 
 Now we will add an endpoint that will be responsible to subscribe to the topic in the message broker we are interested in. This endpoint will start receiving the message published from the Backend API producer. Add a new controller under **Controllers** folder.
@@ -211,6 +217,14 @@ Update below file in **TasksTracker.Processor.Backend.Svc** project.
         --8<-- "docs/aca/05-aca-dapr-pubsubapi/Program-dotnet9.cs"
         ```
 
+=== ".NET 10"
+
+    === "Program.cs"
+
+        ```csharp hl_lines="5 22 26"
+        --8<-- "docs/aca/05-aca-dapr-pubsubapi/Program-dotnet10.cs"
+        ```
+
 - Let's verify that the Dapr dependency is restored properly and that the project compiles. From VS Code Terminal tab, open a new developer command prompt or PowerShell terminal and navigate to the parent directory which hosts the `.csproj` project folder and build the project.
 
 === "PowerShell"    
@@ -257,10 +271,9 @@ We then update the variables using the below commands in the two open separate c
 
 Now let's run the projects directly with the `dapr` command.
 
-=== ".NET 8 or above"
+--8<-- "snippets/dapr-run-backend-api.md:dapr-components"
 
-    --8<-- "snippets/dapr-run-backend-api.md:dapr-components"
-    --8<-- "snippets/dapr-run-backend-service.md:dapr-components"
+--8<-- "snippets/dapr-run-backend-service.md:dapr-components"
 
 !!! note
     Notice that we gave the new Backend background service a Dapr App Id with the name `tasksmanager-backend-processor` and a Dapr HTTP port with the value `3502`.
@@ -298,6 +311,7 @@ If you have followed the steps in the [appendix](../30-appendix/01-run-debug-dap
 ??? example "Click to expand the files to update"
 
     You can use the below files to update the existing ones.
+    Replace `net6.0` in each `program` path with the project's target framework (`net8.0`, `net9.0`, or `net10.0`).
 
     === "tasks.json"
 
@@ -442,10 +456,9 @@ With all those bits in place, we are ready to run the publisher service `Backend
 !!! note
     Ensure you are on the right root folder of each respective project.
 
-=== ".NET 8 or above"
+--8<-- "snippets/dapr-run-backend-api.md:dapr-components"
 
-    --8<-- "snippets/dapr-run-backend-api.md:dapr-components"
-    --8<-- "snippets/dapr-run-backend-service.md:dapr-components"
+--8<-- "snippets/dapr-run-backend-service.md:dapr-components"
 
 !!! note
     We gave the new Backend background service a Dapr App Id with the name `tasksmanager-backend-processor` and a Dapr HTTP port with the value **3502**.

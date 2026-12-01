@@ -16,7 +16,7 @@ The workshop is divided into separate modules. Each module will guide you throug
 Make sure you have your development environment set up and configured.
 
 1. An Azure account with an active subscription - [Create an account for free](https://azure.microsoft.com/free/?ref=microsoft.com&utm_source=microsoft.com&utm_medium=docs&utm_campaign=visualstudio){target=_blank}
-1. .NET SDK 8 or a higher version (we primarily focus on LTS versions) - [Install](https://dotnet.microsoft.com/download){target=_blank}
+1. .NET SDK 8, 9, or 10 (the checked-in reference applications target .NET 10) - [Install](https://dotnet.microsoft.com/download){target=_blank}
 1. PowerShell 7.0 or higher version (For Windows Users only!) - [Install](https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-windows?view=powershell-7.4#installing-the-msi-package){target=_blank}
    > [Do not use PowerShell 5.1!](https://github.com/Azure/aca-dotnet-workshop/issues/150){target=_blank}
    > If you are unsure which version of PowerShell is running, you can execute `$PSVersionTable.PSVersion` in a PowerShell terminal.
@@ -100,8 +100,7 @@ Make sure you have your development environment set up and configured.
       - name: redisPassword
         value: ""
     ```
-
-    Verify Redis with `wslc container list` and `wslc exec workshop-redis redis-cli ping` (expect `PONG`). Start it again after stopping it with `wslc start workshop-redis`.
+Verify Redis with `wslc container list` and `wslc exec workshop-redis redis-cli ping` (expect `PONG`). To stop Redis, run `wslc stop workshop-redis`. To restart it, run `wslc start workshop-redis`.
 
     Start the placement service installed by slim initialization in a separate PowerShell terminal, and leave that terminal open while using Dapr:
 

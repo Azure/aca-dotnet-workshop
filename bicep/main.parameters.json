@@ -69,13 +69,13 @@
             "value": "<CONTAINER_REGISTRY_NAME>.azurecr.io/tasksmanager/tasksmanager-frontend-webapp:latest"
         },
         "frontendWebAppPortNumber": {
-            "value": 80
+            "value": 8080
         },
         "backendApiPortNumber": {
-            "value": 80
+            "value": 8080
         },
         "backendProcessorPortNumber": {
-            "value": 80
+            "value": 8080
         }
     }
 }

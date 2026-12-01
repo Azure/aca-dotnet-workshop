@@ -1,6 +1,6 @@
 - We need to containerize this application, so we can push it to the Azure Container Registry before we deploy it to Azure Container Apps:
 
-    - Open the VS Code Command Palette (++ctrl+shift+p++) and select **Docker: Add Docker Files to Workspace...**
+    - Open the VS Code Command Palette (++ctrl+shift+p++) and select **Containers: Add Docker Files to Workspace...**
     - Use `.NET: ASP.NET Core` when prompted for the application platform.
     - Choose the newly-created project, if prompted.
     - Choose `Linux` when prompted to choose the operating system.

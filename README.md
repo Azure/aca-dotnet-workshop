@@ -12,6 +12,8 @@ In this workshop, we will be focusing on a new containerization service offered 
 
 This workshop is intended to be completed by going through the different modules which are hosted under our Github page located [here](https://azure.github.io/aca-dotnet-workshop/).
 
+The workshop includes instructions for .NET 8, 9, and 10. The three completed reference applications in this repository target .NET 10 and use port 8080 in their container images. The Bicep port defaults match these images; override them when deploying images that listen on a different port.
+
 We also include an optional [slides](https://github.com/Azure/aca-dotnet-workshop/tree/main/slides) folder which includes supporting material for those delivering the content. You can think about the slides as supporting material for an instructor but are not required for the attendees to complete the workshop.
 
 ##### Contributions

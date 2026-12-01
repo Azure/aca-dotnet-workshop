@@ -15,6 +15,8 @@ We need to update VS code `tasks.json` and `launch.json` configuration files inc
 First we need to add a new launch configuration for the Backend Web API and Frontend Web App projects.
 To accomplish this, open file `launch.json` and add the two configurations shown below.
 
+Replace `net6.0` in each `program` path with the project's target framework (`net8.0`, `net9.0`, or `net10.0`).
+
 !!! note
     Make sure you append the configurations below to the existing array instead of replacing what you have. This way you will preserve your existing configuration and simply add two new ones.
 
