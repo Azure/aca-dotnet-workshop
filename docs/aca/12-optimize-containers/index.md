@@ -39,7 +39,7 @@ Start Docker Desktop before running the commands below. On Windows, you can inst
 
 Let's focus on our first project, the Backend API. This is an ASP.NET Core application.
 
-Our original `Dockerfile` files look like this:
+These `Dockerfile` examples follow the original structure and accept the version build argument:
 
 === "Backend.Api Dockerfile"
     ```Dockerfile
@@ -61,7 +61,7 @@ From the TasksTracker.ContainerApps directory, run the following commands:
     ```shell
     docker build -t backend-api-status-quo `
     -f .\TasksTracker.TasksManager.Backend.Api\Dockerfile .
-    
+
     docker build -t backend-svc-status-quo `
     -f .\TasksTracker.Processor.Backend.Svc\Dockerfile .
 

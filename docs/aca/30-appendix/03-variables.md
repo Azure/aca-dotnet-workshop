@@ -10,11 +10,9 @@ canonical_url: 'https://azure.github.io/aca-dotnet-workshop'
 
 We declare numerous variables throughout this workshop. As these modules are lengthy, you will likely complete them over multiple sessions. However, as sessions are additive, they require previously-set variables.
 
-
 ## Setting Variables
 
-Execute this script to persist all variables in the current session at any time. We recommend you do this after you complete each module or any other time you are taking a break from the workshop. 
-
+Execute this script to persist all variables in the current session at any time. We recommend you do this after you complete each module or any other time you are taking a break from the workshop.
 
 === "PowerShell"
     Execute this script in the root (e.g. `~\TasksTracker.ContainerApps`) to keep setting and updating the same `Variables.ps1` file.

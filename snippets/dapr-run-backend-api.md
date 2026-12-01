@@ -3,7 +3,7 @@
 === "PowerShell"
     ```shell
     cd ~\TasksTracker.ContainerApps\TasksTracker.TasksManager.Backend.Api
-    
+
     dapr run `
     --app-id tasksmanager-backend-api `
     --app-port $API_APP_PORT `
@@ -16,7 +16,7 @@
 === "Bash"
     ```shell
     cd $PROJECT_ROOT/TasksTracker.TasksManager.Backend.Api
-    
+
     dapr run \
     --app-id tasksmanager-backend-api \
     --app-port $API_APP_PORT \
@@ -36,7 +36,7 @@
 === "PowerShell"
     ```shell
     cd ~\TasksTracker.ContainerApps\TasksTracker.TasksManager.Backend.Api
-    
+
     dapr run `
     --app-id tasksmanager-backend-api `
     --app-port $API_APP_PORT `
@@ -49,7 +49,7 @@
 === "Bash"
     ```shell
     cd $PROJECT_ROOT/TasksTracker.TasksManager.Backend.Api
-    
+
     dapr run \
     --app-id tasksmanager-backend-api \
     --app-port $API_APP_PORT \

@@ -221,6 +221,8 @@ Now we will create an Azure Cosmos DB account, Database, and a new container tha
 You can use the PowerShell script below to create the Cosmos DB resources on the same resource group we used in the previous module.
 You need to set the variable name of the `$COSMOS_DB_ACCOUNT` to a unique name as it needs to be unique globally. Remember to replace the placeholders with your own values:
 
+<!-- markdownlint-disable MD044 -->
+
 === "PowerShell"
     ```shell
     $COSMOS_DB_ACCOUNT="cosmos-tasks-tracker-state-store-$RANDOM_STRING"
@@ -277,7 +279,7 @@ You need to set the variable name of the `$COSMOS_DB_ACCOUNT` to a unique name a
     export COSMOS_DB_ACCOUNT="cosmos-tasks-tracker-state-store-$RANDOM_STRING"
     export COSMOS_DB_DBNAME="tasksmanagerdb"
     export COSMOS_DB_CONTAINER="taskscollection"
-    
+
     # Check if Cosmos account name already exists globally
     result=$(az cosmosdb check-name-exists --name "$COSMOS_DB_ACCOUNT")
     
@@ -323,11 +325,15 @@ You need to set the variable name of the `$COSMOS_DB_ACCOUNT` to a unique name a
     fi
     ```
 
+<!-- markdownlint-enable MD044 -->
+
 !!! note
     The `primaryMasterKey` connection string is only needed for our local testing on the development machine, we'll be using a different approach (**Managed Identities**) when deploying Dapr component to Azure Container Apps Environment. For this workshop, we are allowing local authentication with the `az resource update` command above, but this should not be done for production workloads.
 
 Once the scripts execution is completed, we need to get the `primaryMasterKey` of the Cosmos DB account next. You can do this using the PowerShell script below.
 Copy the value of `primaryMasterKey` as we will use it in the next step.
+
+<!-- markdownlint-disable MD044 -->
 
 === "PowerShell"
     ```shell
@@ -349,10 +355,12 @@ Copy the value of `primaryMasterKey` as we will use it in the next step.
      --resource-group "$RESOURCE_GROUP" \
      --query primaryMasterKey \
      --output tsv)
-    
+
     echo "Cosmos DB Primary Master Key:"
     echo "$COSMOS_DB_PRIMARY_MASTER_KEY"
     ```
+
+<!-- markdownlint-enable MD044 -->
 
 #### 3.2. Create a Component File for State Store Management
 
@@ -387,7 +395,7 @@ To add the component file state store, add a new folder named **components** und
     - We've used the name `statestore` which should match the name of statestore we've used in the `TaskStoreManager.cs` file. As well, we have set the metadata key/value to allow us to connect to Azure Cosmos DB.
     - We've updated the other metadata keys such as `database`, `collection`, etc... to match the values of your Cosmos DB instance. For full metadata specs, you can check this [page](https://docs.dapr.io/reference/components-reference/supported-state-stores/setup-azure-cosmosdb/){target=_blank}.
     - By default, all dapr-enabled container apps within the same environment will load the full set of deployed components. By adding `scopes` to a component, you tell the Dapr sidecars for each respective container app which components to load at runtime.
-    Using scopes is recommended for production workloads. In our case, we have set the scopes to `tasksmanager-backend-api` which represents the dapr-app-id which is associated to the container app that needs access to Azure Cosmos DB State Store as this will be the application that needs access to Azure Cosmos DB State Store. More about scopes can be found on this [link](https://learn.microsoft.com/azure/container-apps/dapr-overview?tabs=bicep1%2Cyaml#component-scopes){target=_blank}.
+    Using scopes is recommended for production workloads. In our case, we have set the scopes to `tasksmanager-backend-api` which represents the dapr-app-id which is associated to the container app that needs access to Azure Cosmos DB State Store as this will be the application that needs access to Azure Cosmos DB State Store. Learn more about [Dapr component scopes](https://learn.microsoft.com/azure/container-apps/dapr-overview?tabs=bicep1%2Cyaml#component-scopes){target=_blank}.
 
 !!! note
     Dapr component scopes correspond to the Dapr application ID of a container app, not the container app name.
@@ -463,7 +471,7 @@ Run the command below to create `system-assigned` identity for our Backend API c
      --name "$BACKEND_API_NAME" \
      --resource-group "$RESOURCE_GROUP" \
      --system-assigned
-     
+
     export BACKEND_API_PRINCIPAL_ID=$(az containerapp identity show \
      --name "$BACKEND_API_NAME" \
      --resource-group "$RESOURCE_GROUP" \
@@ -485,7 +493,7 @@ Keep a note of the property `principalId` as we are going to use it in the next 
 #### 3.3.2 Assign the Container App System-Identity To the Built-in Cosmos DB Role
 
 Next, we need to associate the container app system-identity with the target Cosmos DB resource.
-You can read more about Azure built-in roles for Cosmos DB or how to create custom fine-tuned roles [here](https://learn.microsoft.com/azure/cosmos-db/how-to-setup-rbac#built-in-role-definitions){target=_blank}.
+Read about [Cosmos DB built-in role definitions](https://learn.microsoft.com/azure/cosmos-db/how-to-setup-rbac#built-in-role-definitions){target=_blank} and how to create custom fine-tuned roles.
 Run the command below to associate the container app `system-assigned` identity with `Cosmos DB Built-in Data Contributor` role.
 
 !!! note
@@ -506,7 +514,7 @@ Run the command below to associate the container app `system-assigned` identity 
 === "Bash"
     ```shell
     export ROLE_ID="00000000-0000-0000-0000-000000000002" # "Cosmos DB Built-in Data Contributor"
-    
+
     az cosmosdb sql role assignment create \
      --resource-group "$RESOURCE_GROUP" \
      --account-name "$COSMOS_DB_ACCOUNT" \
@@ -565,7 +573,7 @@ To do so, continue using the same PowerShell console and paste the code below. E
      --registry "$AZURE_CONTAINER_REGISTRY_NAME" \
      --image "tasksmanager/$BACKEND_API_NAME" \
      --file "TasksTracker.TasksManager.Backend.Api/Dockerfile" .
-    
+
     az acr build \
      --registry "$AZURE_CONTAINER_REGISTRY_NAME" \
      --image "tasksmanager/$FRONTEND_WEBAPP_NAME" \
@@ -618,7 +626,7 @@ Until this moment Dapr was not enabled on the Container Apps we have provisioned
      --resource-group "$RESOURCE_GROUP" \
      --dapr-app-id "$BACKEND_API_NAME" \
      --dapr-app-port "$TARGET_PORT"
-    
+
     az containerapp dapr enable \
      --name "$FRONTEND_WEBAPP_NAME" \
      --resource-group "$RESOURCE_GROUP" \
@@ -661,7 +669,7 @@ The last thing we need to do here is to update both container apps and deploy th
      --name "$FRONTEND_WEBAPP_NAME" \
      --resource-group "$RESOURCE_GROUP" \
      --revision-suffix v$TODAY
-    
+
     # Update Backend API App container app and create a new revision
     az containerapp update \
      --name "$BACKEND_API_NAME" \

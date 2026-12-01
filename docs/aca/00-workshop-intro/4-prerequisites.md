@@ -162,7 +162,7 @@ This workshop typically spans several days. As such, you may close your tools, e
 - Commit the `.gitignore` file.
 
     === "PowerShell"
-        ```shell 
+        ```shell
         git add .\.gitignore
         git commit -m "Add .gitignore"
         ```

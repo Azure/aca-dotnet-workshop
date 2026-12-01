@@ -39,7 +39,7 @@ Put simply, the Dapr Pub/Sub building block provides a platform-agnostic API fra
 
 To try this out we can directly invoke the Pub/Sub API and publish a message to Redis locally. The [prerequisites](../00-workshop-intro/4-prerequisites.md) set up Redis for the local development environment, so we can use it to publish and subscribe to a message.
 If you navigate to the path `%USERPROFILE%\.dapr\components (assuming you are using windows)` you will find a file named `pubsub.yaml`. Inside this file, you will see the properties needed to access the local Redis instance.
-The publisher/subscriber brokers template component file structure can be found [here](https://docs.dapr.io/operations/components/setup-pubsub/){target=_blank}.
+See the [Dapr Pub/Sub component documentation](https://docs.dapr.io/operations/components/setup-pubsub/){target=_blank} for the publisher/subscriber broker template structure.
 
 However, we want to have more control and provide our own component file, so let's create Pub/Sub component file in our **components** folder as shown below:
 
@@ -194,7 +194,7 @@ In our case, a sample response will be as follows:
 ```
 
 !!! tip
-    Follow this [link](https://learn.microsoft.com/dotnet/architecture/dapr-for-net-developers/publish-subscribe#how-it-works){target=_blank} to find a detailed diagram of how the consumers will discover and subscribe to
+    See the [Dapr publish-subscribe flow diagram](https://learn.microsoft.com/dotnet/architecture/dapr-for-net-developers/publish-subscribe#how-it-works){target=_blank} to learn how consumers discover and subscribe to
     those endpoints.
 
 #### 2.5 Register Dapr and Subscribe Handler at the Consumer Startup
@@ -227,7 +227,7 @@ Update below file in **TasksTracker.Processor.Backend.Svc** project.
 
 - Let's verify that the Dapr dependency is restored properly and that the project compiles. From VS Code Terminal tab, open a new developer command prompt or PowerShell terminal and navigate to the parent directory which hosts the `.csproj` project folder and build the project.
 
-=== "PowerShell"    
+=== "PowerShell"
     ```shell
     cd ~\TasksTracker.ContainerApps\TasksTracker.Processor.Backend.Svc
     dotnet build
@@ -357,7 +357,7 @@ Now we will switch our implementation to use Azure Service Bus as a message brok
 #### 3.1 Create Azure Service Bus Namespace and a Topic
 
 You can do this from [Azure portal](https://portal.azure.com){target=_blank} or use the below PowerShell command to create the services. We will assume you are using the same PowerShell session from the previous module so variables still hold the right values.
-You need to change the namespace variable as this one should be unique globally across all Azure subscriptions. Also, you will notice that we are opting for standard sku (default if not passed) as topics only available on the standard tier not and not on the basic tier. More details can be found [here](https://learn.microsoft.com/cli/azure/servicebus/namespace?view=azure-cli-latest#az-servicebus-namespace-create-optional-parameters){target=_blank}.
+You need to change the namespace variable as this one should be unique globally across all Azure subscriptions. Also, you will notice that we are opting for standard sku (default if not passed) as topics only available on the standard tier not and not on the basic tier. See the [Azure Service Bus namespace creation parameters](https://learn.microsoft.com/cli/azure/servicebus/namespace?view=azure-cli-latest#az-servicebus-namespace-create-optional-parameters){target=_blank} for details.
 
 === "PowerShell"
     ```shell
@@ -659,7 +659,7 @@ This command will create an Enterprise Application (basically a Service Principa
 
 We will be using a `system-assigned` managed identity with a role assignments to grant our Backend Processor App the `Azure Service Bus Data Receiver` role which will allow it to receive messages from Service Bus queues and subscriptions.
 
-You can read more about `Azure built-in roles for Azure Service Bus` [here](https://learn.microsoft.com/azure/service-bus-messaging/service-bus-managed-service-identity#azure-built-in-roles-for-azure-service-bus){target=_blank}.
+Read more about [Azure built-in roles for Azure Service Bus](https://learn.microsoft.com/azure/service-bus-messaging/service-bus-managed-service-identity#azure-built-in-roles-for-azure-service-bus){target=_blank}.
 
 Run the command below to associate the `system-assigned` identity with the access-control role `Azure Service Bus Data Receiver`:
 

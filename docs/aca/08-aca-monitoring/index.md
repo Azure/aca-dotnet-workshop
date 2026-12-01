@@ -330,7 +330,7 @@ To accomplish this, continue using the same PowerShell console and paste the cod
 === "Bash"
     ```shell
     cd $PROJECT_ROOT
-    
+
     # Build Backend API on ACR and Push to ACR
     az acr build \
       --registry $AZURE_CONTAINER_REGISTRY_NAME \

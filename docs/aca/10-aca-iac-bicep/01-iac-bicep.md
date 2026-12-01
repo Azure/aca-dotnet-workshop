@@ -263,6 +263,8 @@ To achieve this, add a new file under the `bicep` directory as shown below:
 
 Start by creating a new resource group which will contain all the resources to be created by the Bicep scripts.
 
+<!-- markdownlint-disable MD033 -->
+
 === "PowerShell"
     ```shell
     # It is recommended to create a new resource group different from the one used for the rest of the workshop
@@ -284,6 +286,7 @@ Start by creating a new resource group which will contain all the resources to b
       --location $LOCATION_MOD10
     ```
 
+<!-- markdownlint-enable MD033 -->
 
 Create a parameters file which will simplify the invocation of the main bicep file. To achieve this, right click on file `main.bicep` and select **Generate Parameter File**.
 This will result in creating a file named `main.parameters.json` similar to the file below:
