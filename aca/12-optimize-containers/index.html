@@ -1569,7 +1569,7 @@
 <p>Start Docker Desktop before running the commands below. On Windows, you can instead use WSLC as configured in the <a href="../00-workshop-intro/4-prerequisites/">prerequisites</a>: replace <code>docker</code> with <code>wslc</code> in the PowerShell build and image-list commands in this module. The Dockerfiles and build contexts are the same; images in the two runtimes are stored separately.</p>
 <h4 id="11-the-status-quo">1.1 The Status Quo<a class="headerlink" href="#11-the-status-quo" title="Permanent link">¶</a></h4>
 <p>Let's focus on our first project, the Backend API. This is an ASP.NET Core application.</p>
-<p>Our original <code>Dockerfile</code> files look like this:</p>
+<p>These <code>Dockerfile</code> examples follow the original structure and accept the version build argument:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><input id="__tabbed_3_3" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">Backend.Api Dockerfile</label><label for="__tabbed_3_2">Backend.Svc Dockerfile</label><label for="__tabbed_3_3">Frontend.Ui Dockerfile</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
