@@ -127,6 +127,14 @@ Now we will add the model which will be used to deserialize the published messag
 
 Now we will install Dapr SDK to be able to subscribe to the service broker topic in a programmatic way. Add the highlighted NuGet package to the file shown below:
 
+=== ".NET 11"
+
+    === "TasksTracker.Processor.Backend.Svc.csproj"
+
+        ```xml hl_lines="10"
+        --8<-- "docs/aca/05-aca-dapr-pubsubapi/Backend.Svc-dotnet11.csproj"
+        ```
+
 === ".NET 8"
 
     === "TasksTracker.Processor.Backend.Svc.csproj"
@@ -200,6 +208,14 @@ In our case, a sample response will be as follows:
 #### 2.5 Register Dapr and Subscribe Handler at the Consumer Startup
 
 Update below file in **TasksTracker.Processor.Backend.Svc** project.
+
+=== ".NET 11"
+
+    === "Program.cs"
+
+        ```csharp hl_lines="5 22 26"
+        --8<-- "docs/aca/05-aca-dapr-pubsubapi/Program-dotnet11.cs"
+        ```
 
 === ".NET 8"
 
@@ -311,7 +327,7 @@ If you have followed the steps in the [appendix](../30-appendix/01-run-debug-dap
 ??? example "Click to expand the files to update"
 
     You can use the below files to update the existing ones.
-    Replace `net6.0` in each `program` path with the project's target framework (`net8.0`, `net9.0`, or `net10.0`).
+    The launch framework picker defaults to `net11.0`; select the target of your single-target lesson projects (`net11.0`, `net10.0`, `net9.0`, or `net8.0`). The sample tasks use each project's target automatically. For the completed .NET 11 applications, use the repository's `.vscode` configuration instead.
 
     === "tasks.json"
 

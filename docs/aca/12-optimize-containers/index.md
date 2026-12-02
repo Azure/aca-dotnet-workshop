@@ -29,9 +29,9 @@ In this module, we will look into the benefits of optimized containers such as:
 - Potentially less *Common Vulnerabilities and Exposures (CVEs)*.
 - No bloat and unnecessary components such as shells, package managers, etc.
 
-The examples below use .NET 8 image tags. Replace both SDK and ASP.NET image tags with the version matching your project.
+The Dockerfile examples default to .NET 11 and explicitly publish the matching framework. To build a different lesson version, add `--build-arg DOTNET_VERSION=10.0` (or `9.0` / `8.0`) to each `docker build` or `az acr build` command when using these examples. The `DOTNET_VERSION` must match your project's target framework.
 
-**For .NET 9 or 10, replace `8.0` with `9.0` or `10.0`, and `8.0-jammy` with `9.0-noble` or `10.0-noble`. This also applies to chiseled images (for example, `10.0-noble-chiseled`).**
+For the chiseled examples, also add `--build-arg UBUNTU_VERSION=noble` for .NET 8, 9, or 10; .NET 11 uses `resolute` by default. The `chiseled-extra` images include the globalization dependencies needed by these applications. If your original, generated Dockerfile does not have these build arguments, update both its SDK and ASP.NET tags to match the project instead.
 
 Start Docker Desktop before running the commands below. On Windows, you can instead use WSLC as configured in the [prerequisites](../00-workshop-intro/4-prerequisites.md): replace `docker` with `wslc` in the PowerShell build and image-list commands in this module. The Dockerfiles and build contexts are the same; images in the two runtimes are stored separately.
 
@@ -84,7 +84,7 @@ From the TasksTracker.ContainerApps directory, run the following commands:
     docker image list
     ```
 
-This yields sizable images at **226+ MB**!
+The screenshot shows a sample build; actual image sizes depend on the .NET version and dependencies.
 
 ![Docker Status Quo](../../assets/images/12-optimize-containers/docker-status-quo.png)
 
@@ -204,7 +204,7 @@ Run the following commands from the project root directory to build the chiseled
     docker image list
     ```
 
-**Our images are half of their original size now!**
+**Chiseled images are generally smaller; actual sizes depend on the version and included dependencies.**
 
 ![Docker Chiseled](../../assets/images/12-optimize-containers/docker-chiseled.png)
 
@@ -217,6 +217,8 @@ This image is comprised of one image, 331 packages, and has five vulnerabilities
 While the image is vastly reduced, what hasn't changed is the functionality of the API. Whether you are executing it locally or deploying to Azure, the Backend API will continue to function as it always has. However, now it has less vulnerabilities, less time to transfer from the registry, less startup time, and less of a memory footprint. Furthermore, 16 MB is the uncompressed image. With compression, we are likely to continue dropping in size.
 
 Let's update our existing Backend API container app with a new build and revision:
+
+For .NET 8, 9, or 10, add both `--build-arg DOTNET_VERSION=<version>.0` and `--build-arg UBUNTU_VERSION=noble` to each `az acr build` command below.
 
 === "PowerShell"
     ```shell

@@ -26,12 +26,19 @@ In this module, we will accomplish three objectives:
 
 - If a terminal is not yet open, from VS Code's *Terminal* tab, select *New Terminal* to open a (PowerShell or Bash ) terminal in the project folder *TasksTracker.ContainerApps* (also referred to as *root*).
 
-- We need to define the .NET version we will use throughout this workshop. In the terminal execute `dotnet --info` or, more specifically, `dotnet --list-sdks`. Take note of the installed .NET SDK versions and select the one with which you wish to proceed.
+- We need to define the .NET version we will use throughout this workshop. In the terminal execute `dotnet --info` or, more specifically, `dotnet --list-sdks`. Take note of the installed .NET SDK versions and select the one with which you wish to proceed; .NET 11 is recommended.
 
 - In the root folder create a new file and set the .NET SDK version from the above command:
 
 !!! note
     The version in the *global.json* files below may be outdated. Please ensure you use the correct versions based on what is on your machine.
+
+    === ".NET 11"
+
+        === "global.json"
+        ```json hl_lines="3"
+        --8<-- "docs/aca/01-deploy-api-to-aca/global-dotnet11.json"
+        ```
 
     === ".NET 8"
 
@@ -90,6 +97,13 @@ In this module, we will accomplish three objectives:
 - The code above generates ten tasks and stores them in a list in memory. It also has some operations to add/remove/update those tasks.
 
 - Now we need to register `FakeTasksManager` on project startup. Open file `#!csharp Program.cs` and register the newly created service by adding the highlighted lines from below snippet. Don't forget to include the required `using` statement for the task interface and class.
+
+    === ".NET 11"
+
+        === "Program.cs"
+        ```csharp hl_lines="1 7"
+        --8<-- "docs/aca/01-deploy-api-to-aca/Program-dotnet11.cs"
+        ```
 
     === ".NET 8"
 
@@ -486,6 +500,8 @@ We will be using Azure CLI to deploy the Web API Backend to ACA as shown in the 
 
 - The last step here is to create and deploy the Web API to ACA following the below command:
 
+    <!-- markdownlint-disable MD044 -->
+
     === "PowerShell"
         ```shell
         $fqdn=(az containerapp create `
@@ -531,12 +547,14 @@ We will be using Azure CLI to deploy the Web API Backend to ACA as shown in the 
         echo "https://$fqdn/api/tasks/?createdby=tjoudeh@bitoftech.net"
         ```
 
+    <!-- markdownlint-enable MD044 -->
+
 ??? tip "Want to learn what the above command does?"
-    - Ingress param is set to `external` which means that this container app (Web API) project will be accessible from the public internet. When Ingress is set to `Internal` or `External` it will be assigned a fully qualified domain name (FQDN). Important notes about IP addresses and domain names can be found [here](https://learn.microsoft.com/azure/container-apps/ingress?tabs=bash#ip-addresses-and-domain-names){target=_blank}.
-    - The target port must match the application port in the Dockerfile (8080 for the workshop's .NET 8, 9, and 10 containers).
+    - Ingress param is set to `external` which means that this container app (Web API) project will be accessible from the public internet. When Ingress is set to `Internal` or `External` it will be assigned a fully qualified domain name (FQDN). See the [Azure Container Apps ingress IP address and domain name guidance](https://learn.microsoft.com/azure/container-apps/ingress?tabs=bash#ip-addresses-and-domain-names){target=_blank}.
+    - The target port must match the application port in the Dockerfile (8080 for the workshop's .NET 8, 9, 10, and 11 containers).
     - We didn't specify the ACR registry username and password, `az containerapp create` command was able to look up ACR username and password and add them as a secret under the created Azure container app for future container updates.
     - The minimum and the maximum number of replicas are set. More about this when we cover Autoscaling in later modules. For the time being, only a single instance of this container app will be provisioned as Auto scale is not configured.
-    - We set the size of the Container App. The total amount of CPUs and memory requested for the container app must add up to certain combinations, for full details check the link [here](https://docs.microsoft.com/azure/container-apps/containers#configuration){target=_blank}.
+    - We set the size of the Container App. The total amount of CPUs and memory requested for the container app must add up to certain combinations; see the [container configuration documentation](https://docs.microsoft.com/azure/container-apps/containers#configuration){target=_blank} for details.
     - The `query` property will filter the response coming from the command and just return the FQDN. Take note of this FQDN as you will need it for the next step.
 
     For full details on all available parameters for this command, please visit this [page](https://docs.microsoft.com/cli/azure/containerapp?view=azure-cli-latest#az-containerapp-create){target=_blank}.

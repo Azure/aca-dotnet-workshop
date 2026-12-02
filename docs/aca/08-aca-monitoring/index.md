@@ -52,6 +52,26 @@ Our next step is to incorporate the Application Insights SDK into the **three mi
 
 To incorporate the SDK, use the NuGet reference below in the `csproj` file of the Backend API project. You may locate the csproj file in the project directory **TasksTracker.TasksManager.Backend.Api**:
 
+=== ".NET 11"
+
+    === "TasksTracker.TasksManager.Backend.Api.csproj"
+
+        ```xml hl_lines="11"
+        --8<-- "docs/aca/08-aca-monitoring/Backend.Api-dotnet11.csproj"
+        ```
+
+    === "TasksTracker.Processor.Backend.Svc.csproj"
+
+        ```xml hl_lines="11"
+        --8<-- "docs/aca/08-aca-monitoring/Backend.Svc-dotnet11.csproj"
+        ```
+
+    === "TasksTracker.WebPortal.Frontend.Ui.csproj"
+
+        ```xml hl_lines="11"
+        --8<-- "docs/aca/08-aca-monitoring/Frontend.Ui-dotnet11.csproj"
+        ```
+
 === ".NET 8"
 
     === "TasksTracker.TasksManager.Backend.Api.csproj"
@@ -147,6 +167,32 @@ For each of the three projects, we will add a new file to each project's root di
     Application Insights will utilize this property to recognize the elements on the application map. Additionally, it will prove beneficial for us in case we want to filter through all the warning logs produced by the Backend API service. Therefore, we will apply the tasksmanager-backend-api value for filtering purposes.
 
 Next, we need to register this `AppInsightsTelemetryInitializer` class in **Program.cs** in each of the three projects.
+
+=== ".NET 11"
+
+    === "Backend.Api"
+
+        === "Program.cs"
+
+            ```csharp hl_lines="1 8-11"
+            --8<-- "docs/aca/08-aca-monitoring/Program-Backend.API-dotnet11.cs"
+            ```
+
+    === "Backend.Svc"
+
+        === "Program.cs"
+
+            ```csharp hl_lines="1 7-10"
+            --8<-- "docs/aca/08-aca-monitoring/Program-Backend.Svc-dotnet11.cs"
+            ```
+
+    === "Frontend.Ui"
+
+        === "Program.cs"
+
+            ```csharp hl_lines="1 6-9"
+            --8<-- "docs/aca/08-aca-monitoring/Program-Frontend.UI-dotnet11.cs"
+            ```
 
 === ".NET 8"
 

@@ -8,6 +8,8 @@
                         "args": [
                                 "build",
                                 "${workspaceFolder}/TasksTracker.TasksManager.Backend.Api/TasksTracker.TasksManager.Backend.Api.csproj",
+                                "--framework",
+                                "net11.0",
                                 "/property:GenerateFullPaths=true",
                                 "/consoleloggerparameters:NoSummary"
                         ],
@@ -20,6 +22,8 @@
                         "args": [
                                 "publish",
                                 "${workspaceFolder}/TasksTracker.TasksManager.Backend.Api/TasksTracker.TasksManager.Backend.Api.csproj",
+                                "--framework",
+                                "net11.0",
                                 "/property:GenerateFullPaths=true",
                                 "/consoleloggerparameters:NoSummary"
                         ],
@@ -33,7 +37,9 @@
                                 "watch",
                                 "run",
                                 "--project",
-                                "${workspaceFolder}/TasksTracker.TasksManager.Backend.Api/TasksTracker.TasksManager.Backend.Api.csproj"
+                                "${workspaceFolder}/TasksTracker.TasksManager.Backend.Api/TasksTracker.TasksManager.Backend.Api.csproj",
+                                "--framework",
+                                "net11.0"
                         ],
                         "problemMatcher": "$msCompile"
                 },
@@ -44,6 +50,8 @@
                         "args": [
                                 "build",
                                 "${workspaceFolder}/TasksTracker.WebPortal.Frontend.Ui/TasksTracker.WebPortal.Frontend.Ui.csproj",
+                                "--framework",
+                                "net11.0",
                                 "/property:GenerateFullPaths=true",
                                 "/consoleloggerparameters:NoSummary"
                         ],
@@ -56,6 +64,8 @@
                         "args": [
                                 "publish",
                                 "${workspaceFolder}/TasksTracker.WebPortal.Frontend.Ui/TasksTracker.WebPortal.Frontend.Ui.csproj",
+                                "--framework",
+                                "net11.0",
                                 "/property:GenerateFullPaths=true",
                                 "/consoleloggerparameters:NoSummary"
                         ],
@@ -69,7 +79,9 @@
                                 "watch",
                                 "run",
                                 "--project",
-                                "${workspaceFolder}/TasksTracker.WebPortal.Frontend.Ui/TasksTracker.WebPortal.Frontend.Ui.csproj"
+                                "${workspaceFolder}/TasksTracker.WebPortal.Frontend.Ui/TasksTracker.WebPortal.Frontend.Ui.csproj",
+                                "--framework",
+                                "net11.0"
                         ],
                         "problemMatcher": "$msCompile"
                 },
@@ -80,6 +92,8 @@
                         "args": [
                                 "build",
                                 "${workspaceFolder}/TasksTracker.Processor.Backend.Svc/TasksTracker.Processor.Backend.Svc.csproj",
+                                "--framework",
+                                "net11.0",
                                 "/property:GenerateFullPaths=true",
                                 "/consoleloggerparameters:NoSummary"
                         ],
@@ -92,6 +106,8 @@
                         "args": [
                                 "publish",
                                 "${workspaceFolder}/TasksTracker.Processor.Backend.Svc/TasksTracker.Processor.Backend.Svc.csproj",
+                                "--framework",
+                                "net11.0",
                                 "/property:GenerateFullPaths=true",
                                 "/consoleloggerparameters:NoSummary"
                         ],
@@ -105,7 +121,9 @@
                                 "watch",
                                 "run",
                                 "--project",
-                                "${workspaceFolder}/TasksTracker.Processor.Backend.Svc/TasksTracker.Processor.Backend.Svc.csproj"
+                                "${workspaceFolder}/TasksTracker.Processor.Backend.Svc/TasksTracker.Processor.Backend.Svc.csproj",
+                                "--framework",
+                                "net11.0"
                         ],
                         "problemMatcher": "$msCompile"
                 },

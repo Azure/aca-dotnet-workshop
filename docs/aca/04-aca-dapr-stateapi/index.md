@@ -125,6 +125,14 @@ Whereas in the previous section we demonstrated using Dapr State Store without c
 
 Similar to what we have done in the Frontend Web App, we need to use Dapr Client SDK to manage the state store. Update the below file with the added Dapr package reference:
 
+=== ".NET 11"
+
+    === "TasksTracker.TasksManager.Backend.Api.csproj"
+
+        ```xml hl_lines="10"
+        --8<-- "docs/aca/04-aca-dapr-stateapi/Backend.Api-dotnet11.csproj"
+        ```
+
 === ".NET 8"
 
     === "TasksTracker.TasksManager.Backend.Api.csproj"
@@ -175,6 +183,14 @@ Now we need to register the new service named `TasksStoreManager` and `DaprClien
 
 !!! note
     Do not forget to comment out the registration of the `FakeTasksManager` service as we don't want to store tasks in memory anymore.
+
+=== ".NET 11"
+
+    === "Program.cs"
+
+        ```csharp hl_lines="7-9"
+        --8<-- "docs/aca/04-aca-dapr-stateapi/Program-dotnet11.cs"
+        ```
 
 === ".NET 8"
 

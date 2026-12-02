@@ -12,7 +12,18 @@ In this workshop, we will be focusing on a new containerization service offered 
 
 This workshop is intended to be completed by going through the different modules on the [published workshop site](https://azure.github.io/aca-dotnet-workshop/).
 
-The workshop includes instructions for .NET 8, 9, and 10. The three completed reference applications in this repository target .NET 10 and use port 8080 in their container images. The Bicep port defaults match these images; override them when deploying images that listen on a different port.
+| Scope | Supported .NET versions | Preferred |
+| --- | --- | --- |
+| Workshop lessons | 8, 9, 10, 11 | 11 |
+| Three completed reference applications | 11 | 11 |
+
+Use the .NET 11 SDK to build and run the completed applications, for example `dotnet run --project TasksTracker.TasksManager.Backend.Api`. VS Code's launch configurations and build, publish, and watch tasks use .NET 11.
+
+The lesson projects are separate from the completed applications and can target .NET 8, 9, 10, or 11.
+
+The completed applications and the lesson projects each have a single target, so their `dapr run` commands do not require a framework selection.
+
+The completed applications' Dockerfiles use .NET 11 and listen on port 8080. The Bicep port defaults match these images; override them when deploying images that listen on a different port.
 
 We also include an optional [slides](https://github.com/Azure/aca-dotnet-workshop/tree/main/slides) folder which includes supporting material for those delivering the content. You can think about the slides as supporting material for an instructor but are not required for the attendees to complete the workshop.
 
