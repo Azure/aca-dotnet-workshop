@@ -15,15 +15,15 @@ This workshop is intended to be completed by going through the different modules
 | Scope | Supported .NET versions | Preferred |
 | --- | --- | --- |
 | Workshop lessons | 8, 9, 10, 11 | 11 |
-| Three completed reference applications | 10, 11 | 11 |
+| Three completed reference applications | 11 | 11 |
 
-Use the .NET 11 SDK to build both targets of the completed applications. Their run and publish commands require an explicit framework, for example `dotnet run --project TasksTracker.TasksManager.Backend.Api --framework net11.0` or `--framework net10.0` (with the .NET 10 runtime installed). VS Code's existing launch configurations and build, publish, and watch tasks default to .NET 11. For .NET 10, select a launch configuration ending in `- .NET 10` or a task ending in `-net10`; each launch uses a matching pre-launch build.
+Use the .NET 11 SDK to build and run the completed applications, for example `dotnet run --project TasksTracker.TasksManager.Backend.Api`. VS Code's launch configurations and build, publish, and watch tasks use .NET 11.
 
-With only the .NET 10 SDK, restrict restore to the existing target as well, for example `dotnet run --project TasksTracker.TasksManager.Backend.Api --framework net10.0 -p:TargetFrameworks=net10.0`. Use the same `-p:TargetFrameworks=net10.0` override with `dotnet build` and `dotnet publish`. For `dotnet watch run`, use `--property:TargetFrameworks=net10.0` instead, since `-p` conflicts with the watch project's option.
+The lesson projects are separate from the completed applications and can target .NET 8, 9, 10, or 11.
 
-When adapting a lesson's `dapr run` command to the completed multi-target applications, use `-- dotnet run --framework net11.0 -p:TargetFrameworks=net11.0 --launch-profile https` after the Dapr options. For .NET 10, replace both occurrences of `net11.0` with `net10.0`. The lesson commands themselves work without these arguments for the single-target projects created during the workshop.
+The completed applications and the lesson projects each have a single target, so their `dapr run` commands do not require a framework selection.
 
-The completed applications' Dockerfiles default to .NET 11; pass `--build-arg DOTNET_VERSION=10.0` to build a .NET 10 image instead. Both image variants listen on port 8080. The Bicep port defaults match these images; override them when deploying images that listen on a different port.
+The completed applications' Dockerfiles use .NET 11 and listen on port 8080. The Bicep port defaults match these images; override them when deploying images that listen on a different port.
 
 We also include an optional [slides](https://github.com/Azure/aca-dotnet-workshop/tree/main/slides) folder which includes supporting material for those delivering the content. You can think about the slides as supporting material for an instructor but are not required for the attendees to complete the workshop.
 

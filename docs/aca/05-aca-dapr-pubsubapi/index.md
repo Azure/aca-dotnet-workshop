@@ -327,7 +327,7 @@ If you have followed the steps in the [appendix](../30-appendix/01-run-debug-dap
 ??? example "Click to expand the files to update"
 
     You can use the below files to update the existing ones.
-    The launch framework picker defaults to `net11.0`; select the target of your single-target lesson projects (`net11.0`, `net10.0`, `net9.0`, or `net8.0`). The sample tasks use each project's target automatically. For the completed multi-target applications, use the repository's `.vscode` configuration instead.
+    The launch framework picker defaults to `net11.0`; select the target of your single-target lesson projects (`net11.0`, `net10.0`, `net9.0`, or `net8.0`). The sample tasks use each project's target automatically. For the completed .NET 11 applications, use the repository's `.vscode` configuration instead.
 
     === "tasks.json"
 
