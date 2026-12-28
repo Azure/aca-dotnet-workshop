@@ -22,12 +22,12 @@ nav:
     - aca/10-aca-iac-bicep/index.md
     - Deploy Infrastructure using Bicep: aca/10-aca-iac-bicep/01-iac-bicep.md
     - Deploy Infrastructure using Bicep via GitHub Actions: aca/10-aca-iac-bicep/02-ci-cd-git-action.md
-    - Deploy infrastructure using Azure Devops Pipeline: aca/10-aca-iac-bicep/03-ci-cd-azdo.md
+    - Deploy infrastructure using Azure DevOps Pipeline: aca/10-aca-iac-bicep/03-ci-cd-azdo.md
   - Module 11 - Integration with Azure Container Apps landing zone accelerator: aca/11-aca-landing-zone/index.md
   - Module 12 - Container optimization: aca/12-optimize-containers/index.md
   - About The Authors: aca/29-about-the-authors/index.md
   - Appendix:
-    - Debug and Launch Dapr Applications in VSCode: aca/30-appendix/01-run-debug-dapr-app-vscode.md
+    - Debug and Launch Dapr Applications in VS Code: aca/30-appendix/01-run-debug-dapr-app-vscode.md
     - Testing Changes Locally or with GitHub Codespaces: aca/30-appendix/02-github-local-codespaces.md
     - Variables: aca/30-appendix/03-variables.md
     - Troubleshooting: aca/30-appendix/04-troubleshooting.md

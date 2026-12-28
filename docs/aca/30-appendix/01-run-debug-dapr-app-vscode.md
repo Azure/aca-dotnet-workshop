@@ -1,16 +1,16 @@
 ---
-title: Debug and Launch Dapr Applications in VSCode
+title: Debug and Launch Dapr Applications in VS Code
 parent: Appendix
 has_children: false
 nav_order: 1
 canonical_url: 'https://azure.github.io/aca-dotnet-workshop'
 ---
 
-This page shows you how to configure VSCode to run and debug multiple Dapr applications at same time.
+This page shows you how to configure VS Code to run and debug multiple Dapr applications at same time.
 
-### Debug and launch Dapr applications in VSCode
+### Debug and launch Dapr applications in VS Code
 
-We need to update VS code `tasks.json` and `launch.json` configuration files included in your workspace. Once completed you should be able to use the Run and Debug button on the activity bar within VS Code to launch all services to be able to debug them locally.
+We need to update VS Code `tasks.json` and `launch.json` configuration files included in your workspace. Once completed you should be able to use the Run and Debug button on the activity bar within VS Code to launch all services to be able to debug them locally.
 
 First we need to add a new launch configuration for the Backend Web API and Frontend Web App projects.
 To accomplish this, open file `launch.json` and add the two configurations shown below.
@@ -39,7 +39,7 @@ The example defaults to `net11.0`. If you selected another lesson version, repla
 !!! note
     We have a `preLaunchTask` and a `postDebugTask` which we need to define right now. Those tasks are Dapr tasks.
 
-The [Dapr VSCode extension](https://docs.dapr.io/developing-applications/ides/vscode/vscode-dapr-extension/#scaffold-dapr-debugging-tasks){target=_blank} we have previously installed helps us to define those pre- and post-debug tasks.
+The [Dapr VS Code extension](https://docs.dapr.io/developing-applications/ides/vscode/vscode-dapr-extension/#scaffold-dapr-debugging-tasks){target=_blank} we have previously installed helps us to define those pre- and post-debug tasks.
 
 To accomplish this, open the file **tasks.json** and click ++ctrl+shift+p++, and type **Dapr: Scaffold Dapr Tasks**.
 

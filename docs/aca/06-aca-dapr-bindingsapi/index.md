@@ -95,7 +95,7 @@ Run the PowerShell script below to create Azure Storage Account and get the mast
     --sku Standard_LRS `
     --kind StorageV2
 
-    # List Azure storage keys
+    # List Azure Storage keys
     az storage account keys list `
     --resource-group $RESOURCE_GROUP `
     --account-name $STORAGE_ACCOUNT_NAME
@@ -120,7 +120,7 @@ Run the PowerShell script below to create Azure Storage Account and get the mast
       --sku Standard_LRS \
       --kind StorageV2
 
-    # List Azure storage keys
+    # List Azure Storage keys
     az storage account keys list \
       --resource-group $RESOURCE_GROUP \
       --account-name $STORAGE_ACCOUNT_NAME
@@ -205,7 +205,7 @@ Ensure that you replace `<Your Storage Account Name>` and `<Your Storage Account
 
 ??? tip "Curious to learn more about the specification of yaml file?"
 
-    The full specifications of yaml file with Azure blob storage can be found on [this link](https://docs.dapr.io/reference/components-reference/supported-bindings/blobstorage/){target=_blank},
+    The full specifications of yaml file with Azure Blob Storage can be found on [this link](https://docs.dapr.io/reference/components-reference/supported-bindings/blobstorage/){target=_blank},
     but let's go over the configuration we have added here:
 
     - The type of binding is `bindings.azure.blobstorage`.
@@ -358,7 +358,7 @@ You can read more about [Azure built-in roles for Key Vault data plane operation
 
 #### 3.3 Create Secrets in the Azure Key Vault
 
-To create a secret in Azure Key Vault you need to have a role which allows you to create secrets. From the Azure CLI we will assign the role `Key Vault Secrets Officer` to the user signed in to AZ CLI to
+To create a secret in Azure Key Vault you need to have a role which allows you to create secrets. From the Azure CLI we will assign the role `Key Vault Secrets Officer` to the user signed in to Azure CLI to
 be able to create secrets. To do so use the script below:
 
 === "PowerShell"
@@ -426,7 +426,7 @@ Create a new yaml file under the **aca-components** folder.
 
     - We didn't specify the component name `secretstoreakv` in the metadata of the this component yaml file. We are going to specify it once we add this dapr component to Azure Container Apps Environment
     via CLI similar to what we did in earlier modules.
-    - We are not referencing any service bus connection strings as the authentication between Dapr and Azure Service Bus will be configured using Managed Identities.
+    - We are not referencing any Service Bus connection strings as the authentication between Dapr and Azure Service Bus will be configured using Managed Identities.
     - The metadata `vaultName` value is set to the name of the Azure Key Vault we've just created.
     - We are allowing this component only to be accessed by the dapr with application id `tasksmanager-backend-processor`. This means that our Backend API or Frontend Web App services will not be able
     to access the Dapr secret store. If we want to allow them to access the secrets we need to update this component file and grant the system-identity of those services a `Key Vault Secrets User` role.

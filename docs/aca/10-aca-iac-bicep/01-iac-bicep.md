@@ -12,7 +12,7 @@ canonical_url: https://bitoftech.net/2022/09/16/use-bicep-to-deploy-dapr-microse
     30 minutes
 
 !!! note
-    If you're not interested in manually deploying the Bicep files or creating the container registry yourself, and prefer not to delve into the details of how they work, then you can skip this section and head directly to either [Deploy Infrastructure Using Github Actions](../../aca/10-aca-iac-bicep/02-ci-cd-git-action.md) or [Deploy Infrastructure Using Azure DevOps](../../aca/10-aca-iac-bicep/03-ci-cd-azdo.md) depending on your DevOps tool of choice.
+    If you're not interested in manually deploying the Bicep files or creating the container registry yourself, and prefer not to delve into the details of how they work, then you can skip this section and head directly to either [Deploy Infrastructure Using GitHub Actions](../../aca/10-aca-iac-bicep/02-ci-cd-git-action.md) or [Deploy Infrastructure Using Azure DevOps](../../aca/10-aca-iac-bicep/03-ci-cd-azdo.md) depending on your DevOps tool of choice.
 
 To begin, we need to define the Bicep modules that will be required to generate the Infrastructure code. Our goal for this module is to have a freshly created resource group that encompasses all the necessary resources and configurations - such as connection strings, secrets, environment variables, and Dapr components - which we utilized to construct our solution. By the end, we will have a new resource group that includes the following resources.
 
@@ -74,7 +74,7 @@ Add file as shown below under the folder `bicep\modules`:
     - This module will create the Azure Service resource, a topic, a subscription for the consumer, and an authorization rule with `Manage` permissions.
     - The output of this module will return three output parameters which will be used as an input for a subsequent module.
 
-#### 5. Define an Azure CosmosDb Resource
+#### 5. Define an Azure Cosmos DB Resource
 
 Add file as shown below under the folder `bicep\modules`:
 
@@ -164,7 +164,7 @@ Add a new file under the folder `bicep\modules\container-apps` as shown below:
 
 ??? tip "What we've added in the Bicep file above"
 
-    - Notice how we are assigning the Cosmosdb account a read/write access using the `Cosmos DB Built-in Data Contributor` role to the Backend API system assigned identity, by using the code below:
+    - Notice how we are assigning the Cosmos DB account a read/write access using the `Cosmos DB Built-in Data Contributor` role to the Backend API system assigned identity, by using the code below:
 
         ```Shell
         resource backendApiService_cosmosdb_role_assignment 'Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments@2022-08-15' = {
@@ -243,7 +243,7 @@ Add a new file under the folder `bicep\modules` as shown below:
 
 #### 13. Define the Main Module For the Solution
 
-Finally, we must specify the Main Bicep module that will connect all other modules together. This file will be referenced by the AZ CLI command when producing all resources.
+Finally, we must specify the Main Bicep module that will connect all other modules together. This file will be referenced by the Azure CLI command when producing all resources.
 
 To achieve this, add a new file under the `bicep` directory as shown below:
 
@@ -305,7 +305,7 @@ This will result in creating a file named `main.parameters.json` similar to the 
     You only need to replace parameter values between the angle brackets `<>` with values related to your container registry and SendGrid. Values for container registry and container images can be derived by following
     one of the three options in next step.
     
-    In case you followed along with the whole workshop and would like to use your own sourcecode, make sure to replace the port numbers (80) by the port numbers that were generated when you created your docker files in vs code for your three applications (e.g., 5225). Make sure that the port numbers match the numbers in the respective docker files. If port numbers aren't matching, your deployment will work without errors, but the portal will report issues with the apps and calling one of the apps will result in a session timeout.
+    In case you followed along with the whole workshop and would like to use your own sourcecode, make sure to replace the port numbers (80) by the port numbers that were generated when you created your docker files in VS Code for your three applications (e.g., 5225). Make sure that the port numbers match the numbers in the respective docker files. If port numbers aren't matching, your deployment will work without errors, but the portal will report issues with the apps and calling one of the apps will result in a session timeout.
 
 Next, we will prepare container images for the three container apps and update the values in `main.parameters.json` file. You can do so by any of the three options below:
 
