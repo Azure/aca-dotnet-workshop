@@ -11,9 +11,9 @@ canonical_url: 'https://azure.github.io/aca-dotnet-workshop'
 !!! info "Module Duration"
     30 minutes
 
-In the [previous section](../../aca/10-aca-iac-bicep/01-iac-bicep.md), we demonstrated how Bicep scripts can be used to automate the deployment of infrastructure components. However, creating the container registry and deploying the Bicep scripts using the Azure CLI still required manual effort. For a more efficient and streamlined process, it's preferable to use automation. GitHub Actions is a great solution for automating workflows, and in this section, we'll explain how to create a GitHub Action workflow for deploying the infrastructure components of our application.
+In the [previous section](../../aca/10-aca-iac-bicep/01-iac-bicep.md), we demonstrated how Bicep scripts can be used to automate the deployment of infrastructure components. However, creating the container registry and deploying the Bicep scripts using the Azure CLI still required manual effort. For a more efficient and streamlined process, it's preferable to use automation. GitHub Actions is a great solution for automating workflows, and in this section, we'll explain how to create a GitHub Actions workflow for deploying the infrastructure components of our application.
 
-The workshop repository contains a GitHub Action workflow file that will be used to deploy the infrastructure components of our application. Follow the steps below to create a GitHub Action workflow to deploy the infrastructure components of our application.
+The workshop repository contains a GitHub Actions workflow file that will be used to deploy the infrastructure components of our application. Follow the steps below to create a GitHub Actions workflow to deploy the infrastructure components of our application.
 
 ### Fork the GitHub repository
 
@@ -24,7 +24,7 @@ Start by forking the workshop repository to your GitHub account. Follow the step
 3. Select your GitHub account to fork the repository to.
 4. Wait for the repository to be forked.
 
-### Configure Repository for OIDC Authentication with Azure AD
+### Configure Repository for OIDC Authentication with Microsoft Entra ID
 
 In order to use the GitHub Actions workflow to deploy the infrastructure components of our application, we need to log in to Azure using the Azure CLI with [Azure login](https://github.com/marketplace/actions/azure-login){target=_blank} action.
 
@@ -33,11 +33,11 @@ The Azure login action supports two different ways of authenticating with Azure:
 - [Service principal with secrets](https://learn.microsoft.com/azure/developer/github/connect-from-azure?tabs=azure-portal%2Clinux#use-the-azure-login-action-with-a-service-principal-secret){target=_blank}
 - [OpenID Connect (OIDC) with a Azure service principal using a Federated Identity Credential](https://learn.microsoft.com/azure/developer/github/connect-from-azure?tabs=azure-portal%2Clinux#use-the-azure-login-action-with-openid-connect){target=_blank}
 
-In this workshop, we will use the OIDC authentication method. Assuming you are already logged in using Azure cli locally, follow the steps below to configure the repository for OIDC authentication with Azure AD either using powershell or bash/wsl:
+In this workshop, we will use the OIDC authentication method. Assuming you are already logged in using Azure CLI locally, follow the steps below to configure the repository for OIDC authentication with Microsoft Entra ID either using PowerShell or Bash/WSL:
 
 === "PowerShell"
 
-    - Execute the following commands to create an Azure AD application and service principal.
+    - Execute the following commands to create a Microsoft Entra ID application and service principal.
 
     ```shell
     $AZURE_TENANT = az account show -o tsv --query tenantId
@@ -50,16 +50,16 @@ In this workshop, we will use the OIDC authentication method. Assuming you are a
     $OBJECT_ID = az ad app show --id $APP_ID --query id -otsv
     ```
 
-    - Execute below command to create a federated identity credential for the Azure AD application.
+    - Execute below command to create a federated identity credential for the Microsoft Entra ID application.
 
     !!! note
-        Replace `<Repo owner>` in below json with your GitHub username where you forked the workshop repository.
+        Replace `<Repo owner>` in below JSON with your GitHub username where you forked the workshop repository.
 
     ```shell
     az rest --method POST --uri "https://graph.microsoft.com/beta/applications/$OBJECT_ID/federatedIdentityCredentials" --body '{\"name\":\"aca-dotnet-workshop-federated-identity\",\"issuer\":\"https://token.actions.githubusercontent.com\",\"subject\":\"repo:<Repo owner>/aca-dotnet-workshop:ref:refs/heads/main\",\"description\":\"GitHub\",\"audiences\":[\"api://AzureADTokenExchange\"]}' --headers "Content-Type=application/json"
     ```
 
-    - Perform role assignment for the Azure AD application to access the subscription.
+    - Perform role assignment for the Microsoft Entra ID application to access the subscription.
 
     ```shell
     az role assignment create --assignee $APP_ID --role contributor --scope /subscriptions/$SUBSCRIPTION_ID
@@ -68,7 +68,7 @@ In this workshop, we will use the OIDC authentication method. Assuming you are a
 
 === "Bash"
 
-    - Execute the following commands to create an Azure AD application and service principal.
+    - Execute the following commands to create a Microsoft Entra ID application and service principal.
 
     ```shell
     AZURE_TENANT=$(az account show -o tsv --query tenantId)
@@ -81,10 +81,10 @@ In this workshop, we will use the OIDC authentication method. Assuming you are a
     OBJECT_ID=$(az ad app show --id $APP_ID --query id -otsv)
     ```
 
-    - Execute below command to create a federated identity credential for the Azure AD application.
+    - Execute below command to create a federated identity credential for the Microsoft Entra ID application.
 
     !!! note
-        Replace `<Repo owner>` in below json with your GitHub username where you forked the workshop repository.
+        Replace `<Repo owner>` in below JSON with your GitHub username where you forked the workshop repository.
 
     ```shell
     cat <<EOF > body.json
@@ -102,7 +102,7 @@ In this workshop, we will use the OIDC authentication method. Assuming you are a
     az rest --method POST --uri "https://graph.microsoft.com/beta/applications/$OBJECT_ID/federatedIdentityCredentials" --body @body.json
     ```
 
-    - Perform role assignment for the Azure AD application to access the subscription.
+    - Perform role assignment for the Microsoft Entra ID application to access the subscription.
 
     ```shell
     az role assignment create --assignee $APP_ID --role contributor --scope /subscriptions/$SUBSCRIPTION_ID
@@ -141,7 +141,7 @@ CONTAINER_REGISTRY_NAME=<container registry name>
 
     Repository variables `CONTAINER_REGISTRY_NAME` is only needed by workflow, if you wish the images to be deployed from private ACR.
 
-    You may chose to skip defining this variable and the workflow will use the [public github container registry images](https://github.com/orgs/Azure/packages?repo_name=aca-dotnet-workshop){target=_blank} to deploy the images.
+    You may chose to skip defining this variable and the workflow will use the [public GitHub Container Registry images](https://github.com/orgs/Azure/packages?repo_name=aca-dotnet-workshop){target=_blank} to deploy the images.
 
 ### Trigger GitHub Actions Workflow
 

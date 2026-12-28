@@ -15,7 +15,7 @@
         "MD044": {
                 "code_blocks": false,
                 "html_elements": false,
-                "names": ["Application Insights", "Azure", "Azure Container Apps", "Azure Cosmos DB", "Azure Service Bus", "Cosmos", "cosmos", "dapr", "Dapr", "KEDA", "Log Analytics", "Log Analytics workspace"]
+                "names": ["Application Insights", "Azure", "Azure Blob Storage", "Azure CLI", "Azure Container Apps", "Azure Container Registry", "Azure Cosmos DB", "Azure DevOps", "Azure Key Vault", "Azure Pipelines", "Azure portal", "Azure Service Bus", "Azure Storage", "Azure Storage Queue", "Azure Storage Queues", "Cosmos", "cosmos", "dapr", "Dapr", "Dapr CLI", "GitHub Actions", "GitHub Codespaces", "GitHub Container Registry", "GitHub Pages", "KEDA", "Log Analytics", "Log Analytics workspace", "Markdown", "Microsoft Entra ID", "Microsoft Entra Workload ID", "Microsoft Learn", "Visual Studio", "Visual Studio Code", "VS Code"]
         },
         "MD046": false
 }

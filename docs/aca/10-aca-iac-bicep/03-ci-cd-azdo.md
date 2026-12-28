@@ -1,5 +1,5 @@
 ---
-title: Deploy infrastructure using Azure Devops Pipeline
+title: Deploy infrastructure using Azure DevOps Pipeline
 parent: Module 10 - Deployment Via Bicep and DevOps
 has_children: false
 nav_order: 3
@@ -13,10 +13,10 @@ canonical_url: 'https://azure.github.io/aca-dotnet-workshop'
 
 In the [previous section](../../aca/10-aca-iac-bicep/01-iac-bicep.md), we demonstrated how Bicep scripts can be used to automate the deployment of infrastructure components. However, creating the container registry and deploying the Bicep scripts using the Azure CLI still required manual effort. For a more efficient and streamlined process, it's preferable to use automation. Azure DevOps is a great solution for automating workflows, and in this section, we'll explain how to create a Azure DevOps pipeline for deploying the infrastructure components of our application.
 
-The workshop repository contains a Azure Devops Pipeline yaml file that will be used to deploy the infrastructure components of our application. Follow the steps below to create a devops pipeline to deploy the infrastructure components of our application.
+The workshop repository contains a Azure DevOps Pipeline yaml file that will be used to deploy the infrastructure components of our application. Follow the steps below to create a DevOps pipeline to deploy the infrastructure components of our application.
 
 !!! note
-        The following instructions assume that you will utilize the forked Github repository both as the host for your YAML pipeline and the source code. However, it is possible to host the same assets in your Azure DevOps repository instead, if that is your preference. It is important to remember that if you choose to store your assets in your Azure DevOps repository, you will have to direct your Azure DevOps pipeline towards the Azure DevOps repository instead of the Github repository.
+        The following instructions assume that you will utilize the forked GitHub repository both as the host for your YAML pipeline and the source code. However, it is possible to host the same assets in your Azure DevOps repository instead, if that is your preference. It is important to remember that if you choose to store your assets in your Azure DevOps repository, you will have to direct your Azure DevOps pipeline towards the Azure DevOps repository instead of the GitHub repository.
 
 ### Fork the GitHub repository
 
@@ -40,7 +40,7 @@ The repository in which the YAML file is present is called self repository. By d
 There are three authentication types for granting Azure Pipelines access to your GitHub repositories while creating a pipeline. Follow the [GitHub authentication options for Azure Pipelines](https://learn.microsoft.com/azure/devops/pipelines/repos/github?view=azure-devops&tabs=yaml#access-to-github-repositories){target=_blank}
 to create service connection for GitHub.
 
-![AZDO GitHub Connection](../../assets/gifs/azdo-github-connection.gif)
+![Azure DevOps GitHub Connection](../../assets/gifs/azdo-github-connection.gif)
 
 #### Create Service Connection for Azure Subscription
 
@@ -65,7 +65,7 @@ Create a new service connection to your Azure subscription by following the [Azu
 
 ### Configure Variable Group under Azure DevOps Library Section
 
-Create a variable group named **AcaApp** under Library in your Azure Devops project. Make sure the pipeline has permissions to access the created variable group under **Pipeline permissions**.
+Create a variable group named **AcaApp** under Library in your Azure DevOps project. Make sure the pipeline has permissions to access the created variable group under **Pipeline permissions**.
 
 This variable group will be used to store below details:
 
@@ -85,9 +85,9 @@ CONTAINER_REGISTRY_NAME=<container registry name>
 
 !!! note
 
-    Repository variable `CONTAINER_REGISTRY_NAME` is only needed by pipeline if you intend to deploy images from a private Azure Container Registry (ACR). You may chose to skip defining this variable and the pipeline will use the [public github container registry images](https://github.com/orgs/Azure/packages?repo_name=aca-dotnet-workshop){target=_blank} to deploy the images.
+    Repository variable `CONTAINER_REGISTRY_NAME` is only needed by pipeline if you intend to deploy images from a private Azure Container Registry (ACR). You may chose to skip defining this variable and the pipeline will use the [public GitHub Container Registry images](https://github.com/orgs/Azure/packages?repo_name=aca-dotnet-workshop){target=_blank} to deploy the images.
 
-### Trigger Azure Devops Pipeline
+### Trigger Azure DevOps Pipeline
 
 With these steps completed, you are now ready to trigger the Pipeline.
 
@@ -95,10 +95,10 @@ With these steps completed, you are now ready to trigger the Pipeline.
 
     Your Pipeline should be triggered and the infrastructure components of our application should be deployed successfully.
 
-    ![GitHub Actions Workflow](../../assets/gifs/azdo-trigger.gif)
+    ![Azure DevOps Pipeline](../../assets/gifs/azdo-trigger.gif)
 
 ??? info "Want to delete the resources deployed by the pipeline?"
 
     Trigger the pipeline again select **checkbox** option named **Should teardown infrastructure?**.
 
-    ![GitHub Actions Workflow](../../assets/gifs/azdo-delete.gif)
+    ![Azure DevOps Pipeline](../../assets/gifs/azdo-delete.gif)

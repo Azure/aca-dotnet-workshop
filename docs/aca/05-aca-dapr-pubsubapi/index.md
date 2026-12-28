@@ -463,7 +463,7 @@ Add a new files **aca-components** as shown below:
 
 ???+ note "Things to note here"
      - We didn't specify the component name `dapr-pubsub-servicebus` when we created this component file. We are going to specify it once we add this dapr component to Azure Container Apps Environment via CLI.
-     - We are not referencing any service bus connection strings as the authentication between Dapr and Azure Service Bus will be configured using Managed Identities.
+     - We are not referencing any Service Bus connection strings as the authentication between Dapr and Azure Service Bus will be configured using Managed Identities.
      - The metadata `namespaceName` value is set to the address of the Service Bus namespace as a fully qualified domain name. The `namespaceName` key is mandatory when using Managed Identities for authentication.
      - We are setting the metadata `consumerID` value to match the topic subscription name `sbts-tasks-processor`. If you didn't set this metadata, dapr runtime will try to create a subscription using the dapr application ID.
 
@@ -661,7 +661,7 @@ Run the command below to create `system-assigned` identity for our Backend Proce
       --output tsv)
     ```
 
-This command will create an Enterprise Application (basically a Service Principal) within Azure AD, which is linked to our container app. The output of this command will be as the below, keep a note of the property `principalId` as we are going to use it in the next step.
+This command will create an Enterprise Application (basically a Service Principal) within Microsoft Entra ID, which is linked to our container app. The output of this command will be as the below, keep a note of the property `principalId` as we are going to use it in the next step.
 
 ```json
 {
@@ -723,7 +723,7 @@ We'll do the same with Backend API container app, but we will use a different Az
 
 !!! note "Limiting Managed Identity Scope in Azure Service Bus"
 
-    Take note of the AZ CLI commands in 5.2 and 5.3. We are setting the scope of access for the system-assigned managed identity very narrowly to just the topic(s) that the container app should be able to access, not the entire Azure Service Bus namespace.
+    Take note of the Azure CLI commands in 5.2 and 5.3. We are setting the scope of access for the system-assigned managed identity very narrowly to just the topic(s) that the container app should be able to access, not the entire Azure Service Bus namespace.
 
 #### 5.4 Restart Container Apps
 

@@ -82,7 +82,7 @@ What we've done here is the following:
 To see the results visually, you can install a VS Code extension to connect to Redis DB and see the results. There are several Redis extensions available for VS Code. For this workshop we will use an extension named ["Redis Xplorer"](https://marketplace.visualstudio.com/items?itemName=davidsekar.redis-xplorer){target=_blank}.
 
 Once you install the extension it will add a tab under the explorer section of VS Code called "REDIS XPLORER". Next you will need to connect to the Redis server locally by adding a new "REDIS XPLORER" profile. Click on the + sign in the "REDIS XPLORER" section in VS Code.
-This will ask you to enter the nickname (e.g. *dapr_redis*) as well as the hostname and port. For the hostname and port you can get this information by executing the following command in your powershell terminal:
+This will ask you to enter the nickname (e.g. *dapr_redis*) as well as the hostname and port. For the hostname and port you can get this information by executing the following command in your PowerShell terminal:
 
 === "Docker"
     ```shell
@@ -418,7 +418,7 @@ To add the component file state store, add a new folder named **components** und
 
 Now you should be ready to launch both applications and start doing CRUD operations from the Frontend Web App including querying the store. All your data will be stored in Cosmos DB Database you just provisioned.
 
-If you have been running the different microservices using the [debug and launch Dapr applications in VSCode](../30-appendix/01-run-debug-dapr-app-vscode.md) then remember to uncomment the following line inside tasks.json file.
+If you have been running the different microservices using the [debug and launch Dapr applications in VS Code](../30-appendix/01-run-debug-dapr-app-vscode.md) then remember to uncomment the following line inside tasks.json file.
 This will instruct dapr to load the local projects components located at **./components** instead of the global components' folder.
 
 ```json hl_lines="2"
@@ -427,12 +427,12 @@ This will instruct dapr to load the local projects components located at **./com
 }
 ```
 
-If you have been using the dapr cli commands instead of the aforementioned debugging then you will need to execute the backend api with the resources-path property as follows.
+If you have been using the Dapr CLI commands instead of the aforementioned debugging then you will need to execute the backend api with the resources-path property as follows.
 
 --8<-- "snippets/dapr-run-backend-api.md:dapr-components"
 
 !!! note "Deprecation Warning"
-    components-path is being deprecated in favor of --resources-path. At the time of producing this workshop the --resources-path was not supported yet by the VS code extension. Hence, you will notice the use of the property "componentsPath": "./components" in the tasks.json file. Check the extension documentation in case that has changed.
+    components-path is being deprecated in favor of --resources-path. At the time of producing this workshop the --resources-path was not supported yet by the VS Code extension. Hence, you will notice the use of the property "componentsPath": "./components" in the tasks.json file. Check the extension documentation in case that has changed.
 
 Run the local frontend UI in the other terminal again:
 
@@ -495,7 +495,7 @@ Run the command below to create `system-assigned` identity for our Backend API c
      --output tsv)
     ```
 
-This command will create an Enterprise Application (basically a Service Principal) within Azure AD, which is linked to our container app. The output of this command will be similar to the one shown below.
+This command will create an Enterprise Application (basically a Service Principal) within Microsoft Entra ID, which is linked to our container app. The output of this command will be similar to the one shown below.
 Keep a note of the property `principalId` as we are going to use it in the next step.
 
 ```json
@@ -513,7 +513,7 @@ Read about [Cosmos DB built-in role definitions](https://learn.microsoft.com/azu
 Run the command below to associate the container app `system-assigned` identity with `Cosmos DB Built-in Data Contributor` role.
 
 !!! note
-    Make sure you save this principal id somewhere as you will need it in later modules. You can't rely on having it saved in powershell under `$BACKEND_API_PRINCIPAL_ID` as this variable could replace later on.
+    Make sure you save this principal id somewhere as you will need it in later modules. You can't rely on having it saved in PowerShell under `$BACKEND_API_PRINCIPAL_ID` as this variable could replace later on.
     Remember to replace the placeholders with your own values:
 
 === "PowerShell"
